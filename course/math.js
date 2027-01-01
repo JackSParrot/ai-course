@@ -51,3 +51,24 @@ export function dialKeyValue(value,key) {
   if(key==='End')return DIAL.max;
   return Object.hasOwn(changes,key)?dialValue(value+changes[key]):null;
 }
+// The part of a polygon on one side of a neuron's boundary: side 1 keeps z >= 0, side 0 keeps z <= 0.
+export function clipSide(points, model, side) {
+  const value=p=>(side?1:-1)*score(model,p),kept=[];
+  points.forEach((p,i)=>{
+    const q=points[(i+1)%points.length],a=value(p),b=value(q);
+    if(a>=0)kept.push(p);
+    if(a*b<0){const t=a/(a-b);kept.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]);}
+  });
+  return kept.length>=3?kept:[];
+}
+// Exact areas of the square where the light is on. output receives the answers of the given neurons.
+export function litAreas(models, output, low=-0.2, high=1.2) {
+  const areas=[],square=[[low,low],[high,low],[high,high],[low,high]];
+  for(let code=0;code<2**models.length;code++){
+    const answers=models.map((_,i)=>code>>i&1);
+    if(!output(answers))continue;
+    const area=models.reduce((points,model,i)=>points.length?clipSide(points,model,answers[i]):points,square);
+    if(area.length)areas.push(area);
+  }
+  return areas;
+}

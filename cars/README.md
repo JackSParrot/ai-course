@@ -18,7 +18,25 @@ Necesitas Node.js 20 o posterior. Abre **http://127.0.0.1:5200/cars/**. En Power
 
 El selector **ES / EN** cambia el idioma sin recargar. El catálogo compartido está en `../i18n/`; el build incluye todos los recursos necesarios. Consulta la [guía de desarrollo](../docs/DEVELOPMENT.md) para servir el curso con otro servidor estático o regenerar el archivo portable.
 
-## Qué incluye
+## Cómo se recorre la página
+
+La página empieza con cuatro escenas para la charla. El laboratorio completo está debajo, plegado en **Para saber más**.
+
+1. **Entran seis números, salen dos decisiones.** Conduce, pausa o coloca el coche con los botones o con un clic en la pista, y mira las medidas, la red, el volante y los pedales.
+2. **La misma red, con otros números, conduce de otra manera.** Seis redes al azar salen a la vez. Puedes repetir con los mismos números o probar otras seis.
+3. **Se prueban 24 redes y se copian las mejores.** Es el mismo entrenador del laboratorio, con el tipo *Absolutos + ReLU*, cuatro circuitos y una semilla fija. Avanza paso a paso o repite hasta la generación 8. La primera generación da resultados en unos segundos; la serie completa suele tardar cerca de un minuto, según el ordenador. **Pausa** la detiene en cualquier momento y se puede seguir después.
+4. **La prueba de verdad es una pista nueva.** El campeón corre junto a la mejor red de la primera generación en trazados que no se usaron para entrenar. Si no has completado la escena 3, usa un campeón ya entrenado con esa misma semilla.
+
+Las escenas no guardan nada ni cambian tus mapas, tipos o campeones. El laboratorio tiene cuatro plegables:
+
+- **Circuitos y redes: crea los tuyos**: biblioteca y editor de mapas, importar, exportar y editor de topologías.
+- **Entrenamiento con todos los ajustes**: el entrenador, la gráfica, la tabla de la población y los campeones guardados.
+- **Carrera libre e inspector de la red**: los seis coches y cada número de su red.
+- **Cómo funciona por dentro**: la explicación y el código de una neurona.
+
+Los mapas, tipos y campeones guardados con la versión anterior siguen funcionando: las claves y los formatos no han cambiado.
+
+## Qué incluye el laboratorio
 
 - Cinco circuitos iniciales y seis coches independientes, cada uno con su propia red.
 - Cinco rayos que parten del centro del coche hacia sus **10, 11, 12, 1 y 2**: −60°, −30°, 0°, +30° y +60° respecto al morro.
@@ -36,7 +54,7 @@ El selector **ES / EN** cambia el idioma sin recargar. El catálogo compartido e
 ## Primera actividad: observar una generación
 
 1. Deja los cuatro mapas de entrenamiento y uno reservado, y asigna los tipos que quieras comparar a los coches. Solo se entrenan los tipos asignados; un tipo usado por dos coches recibe una sola población.
-2. En **Aprender por selección y mutación**, empieza con 24 redes por tipo, 20 generaciones y semilla 42. Cada tipo recibe el mismo número de redes, mapas, salidas y generaciones.
+2. Abre **Entrenamiento con todos los ajustes** y empieza con 24 redes por tipo, 20 generaciones y semilla 42. Cada tipo recibe el mismo número de redes, mapas, salidas y generaciones.
 3. Pulsa **1. Evaluar población**. La vista rápida permite ver muchas generaciones; la lenta permite observar los coches. Puedes pausar a mitad de un intento. Cambiar el ritmo o pausar no cambia el tamaño del paso de física ni los resultados.
 4. Al terminar, compara la tabla y pulsa una red para abrir su puntuación por mapa. Por ejemplo, quedarse quieta obtiene −15, no una recompensa por seguir viva. Cambia **Inspeccionar un tipo** para ver las otras poblaciones.
 5. Pulsa **2. Seleccionar mejores**. Aparecen las élites y los posibles padres. La gráfica añade la mejor puntuación y la media de esa población.
@@ -101,7 +119,7 @@ Una buena puntuación de entrenamiento no demuestra generalización. Conserva el
 
 ## Crear y guardar circuitos
 
-1. Pulsa **+ Nuevo mapa**. Con **Trazar**, haz clic para colocar los puntos del recorrido en orden. El circuito se cierra automáticamente a partir del tercero. Empieza con una figura grande, por ejemplo un rectángulo. Usa entre 3 y 24 puntos.
+1. Pulsa **+ Nuevo mapa**. Con **Trazar**, haz clic para colocar los puntos del recorrido en orden. El circuito se cierra automáticamente a partir del tercero. Empieza con una figura grande, por ejemplo un rectángulo. Usa entre 3 y 64 puntos.
 2. Con **Mover**, arrastra los puntos. Con **Quitar punto**, elimina uno. Deshacer y Rehacer permiten corregir los cambios. En Trazar, un clic próximo a un segmento inserta un punto entre sus extremos.
 3. Ajusta el **ancho de pista**. Las esquinas se redondean automáticamente. Si la carretera se cruza, sale del área útil o forma curvas demasiado estrechas, el editor explica cómo corregirla y desactiva Guardar.
 4. Con **Salida**, elige un punto de referencia para colocar la línea de salida. Los coches se sitúan detrás de ella. Puedes **invertir el sentido de marcha**; las flechas muestran la dirección resultante.
@@ -115,7 +133,7 @@ El guardado usa `localStorage`, bajo la clave `neural-racing.maps.v1`. Persiste 
 
 ## Preparar entrenamiento y prueba
 
-Abre **Organizar entrenamiento y prueba**. Cada circuito tiene una sola asignación:
+Dentro de **Circuitos y redes: crea los tuyos**, abre **Organizar entrenamiento y prueba**. Cada circuito tiene una sola asignación:
 
 - **Entrenamiento**: elige 3 o 4 trazados distintos; no se permiten más de 4.
 - **Prueba reservada**: un circuito separado. Al reservar otro, el anterior pasa a Libre.
@@ -178,7 +196,7 @@ Este es un buen orden de lectura:
 | `src/training-worker.js` | Ejecutar el entrenador aparte, con pausa y dos ritmos de visualización. |
 | `src/training-ui.js` | Conectar los tres pasos con la vista de coches, tablas y botones. |
 | `src/training-chart.js` | Dibujar las curvas de mejor puntuación y media. |
-| `src/trained-models.js` | Validar y guardar campeones; comprobar compatibilidad y mapas no vistos. |
+| `src/trained-models.js` | Validar y guardar campeones; comprobar compatibilidad y mapas no vistos. Incluye el campeón de las escenas. |
 | `src/track.js` | Definir el circuito mediante segmentos. |
 | `src/maps.js` | Los cinco ejemplos y el formato de un mapa como datos. |
 | `src/map-store.js` | Guardar la biblioteca, separar los conjuntos y validar importaciones. |
@@ -186,8 +204,8 @@ Este es un buen orden de lectura:
 | `src/map-ui.js` | Selector de mapas, biblioteca y conexión del editor con la simulación. |
 | `src/track-drawing.js` | Dibujar los mismos bordes y la misma salida en el editor y en la carrera. |
 | `src/geometry.js` | Intersecciones y otras funciones matemáticas pequeñas. |
-| `src/renderer.js` | Dibujar el circuito, coches, rayos y red en Canvas. |
-| `src/app.js` | Conectar los botones de la página y el bucle de animación. |
+| `src/renderer.js` | Dibujar el circuito, coches, rayos y red en Canvas, y la pista de papel de las escenas. |
+| `src/app.js` | Las cuatro escenas, los botones del laboratorio y el bucle de animación. |
 
 El núcleo (`sensor`, `neural-network`, `controls`, `car`, `track`, `simulation`) funciona sin acceder al navegador. El dibujo y la página están separados para poder añadir entrenamiento más adelante sin mezclarlo con la interfaz.
 
@@ -235,7 +253,7 @@ Los coches solo detectan y chocan con los bordes. No interactúan entre sí en e
 
 ## Un primer ejercicio de 10 minutos
 
-1. Antes de iniciar, seleccionad un coche e identificad el morro y sus cinco rayos.
+1. Abrid **Carrera libre e inspector de la red**. Antes de iniciar, seleccionad un coche e identificad el morro y sus cinco rayos.
 2. Relacionad un sensor próximo al borde con su entrada numérica.
 3. Leed las salidas y predecid qué botones se van a pulsar según el modo de interpretación.
 4. Iniciad, pausad y comprobad lo que ha ocurrido. Podéis avanzar un paso cada vez.

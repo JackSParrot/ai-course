@@ -1,66 +1,70 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17372e"><title>Razonamiento — Pensar antes de responder</title><link rel="icon" href="../digits/favicon.svg"><link rel="stylesheet" href="../tokens/styles.css"></head><body>
-<header class="tokens-header"><a href="../">neural / <b>labs</b></a><span>CAPÍTULO 11 · PENSAR ANTES DE RESPONDER</span></header>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17372e"><title>Razonamiento — Pensar antes de responder</title><link rel="icon" href="../digits/favicon.svg"><link rel="stylesheet" href="../tokens/styles.css"><link rel="stylesheet" href="../tokens/paper.css"><link rel="stylesheet" href="./styles.css"></head><body class="paper-page">
 <main>
-<section class="intro" aria-labelledby="reasoning-title"><div><p class="eyebrow">RAZONAMIENTO</p><h1 id="reasoning-title">Pensar antes de responder.<br>Y aprender a hacerlo.</h1><p>Los asistentes que «razonan» escriben sus pasos antes de dar la respuesta. ¿Por qué eso les ayuda? Porque la red hace la misma cantidad de cálculo para cada token: si el problema tiene muchos pasos, no le cabe en uno solo.</p><p>Lo verás con el trile, el juego de los vasos y la bolita. Al final verás cómo un modelo aprende a pensar cuando se premian las respuestas que se pueden comprobar.</p><a href="#problema" class="button primary">Empezar ↓</a></div>
-<div class="analogy-grid" aria-label="Tres ideas del capítulo"><div><span class="eyebrow">DE GOLPE</span><strong>Una pasada</strong><small>todo el problema en un solo token</small></div><div><span class="eyebrow">PENSANDO</span><strong>Un paso por token</strong><small>escribe y vuelve a leer lo que escribió</small></div><div class="accent"><span class="eyebrow">PREMIOS</span><strong>Lo que acierta</strong><small>se refuerza lo que se puede comprobar</small></div></div></section>
+<section id="problema" class="scene" aria-labelledby="problem-title"><h1 id="problem-title">La bola no se adivina: se sigue.</h1>
+<p class="scene-lead">Una bola, tres vasos y seis cambios. Antes de empezar, mira la lista: ¿sabrías decir de golpe dónde acaba?</p>
+<div class="scene-controls"><button type="button" id="play-next" class="button primary"></button><button type="button" id="play-reset" class="button outline">Empezar de nuevo</button></div>
+<ol id="play-swaps" class="swap-list" aria-label="Los seis cambios"></ol>
+<div id="play-table" class="paper-desk shell-table" role="group" aria-label="Los tres vasos"></div>
+<p id="play-status" class="scene-status"></p><p id="play-live" class="paper-live" aria-live="polite"></p></section>
 
-<section id="problema" class="lesson-section" aria-labelledby="problem-title"><p class="eyebrow">01 / EL PROBLEMA</p><h2 id="problem-title">¿Dónde está la bola?</h2><p>La bola empieza bajo un vaso y se hacen seis cambios. Una persona no adivina el final de golpe: sigue la bola cambio a cambio. ¿Y una red?</p>
-<div id="problem-explainer" class="explainer">
-<ol class="stage-track"><li data-stage="1"><span>1</span>La partida</li><li data-stage="2"><span>2</span>Paso a paso</li><li data-stage="3"><span>3</span>De golpe</li><li data-stage="4"><span>4</span>Dos respuestas</li></ol>
-<div class="stage-panel"><h3 class="stage-title"></h3><div class="stage-visual"></div><p class="stage-caption"></p></div>
-<div class="stepper-controls"><button type="button" class="button outline" data-step="prev">← Anterior</button><span class="step-count"></span><button type="button" class="button primary" data-step="next">Siguiente →</button><button type="button" class="button outline" data-step="play">▶ Reproducir</button></div>
-</div></section>
+<section id="una-pasada" class="scene" aria-labelledby="pass-title"><h2 id="pass-title">Si escribe los pasos, puede calcular más.</h2>
+<p class="scene-lead">Cada token que escribe sale de una pasada por la red, y el cálculo de cada pasada es limitado. Si escribe los pasos, hace más pasadas y puede releerlos: son su papel de borrador.</p>
+<div class="scene-controls"><button type="button" id="pass-next" class="button primary"></button><button type="button" id="pass-play" class="button outline"></button><button type="button" id="pass-reset" class="button outline">Empezar de nuevo</button><p class="desk-count"><strong id="pass-count"></strong></p></div>
+<div class="seat"><div id="pass-robot"></div><div id="pass-speech" class="paper-speech"></div></div>
+<div class="paper-desk pass-desk"><div class="paper-note"><b>LA PREGUNTA</b><p id="pass-start"></p><ol id="pass-swaps" class="swap-list" aria-label="Los seis cambios"></ol><p>¿Dónde está la bola?</p></div>
+<div id="pass-paper" class="draft"></div></div>
+<p id="pass-status" class="scene-status"></p><p id="pass-live" class="paper-live" aria-live="polite"></p>
+<p class="scene-fine">Ilustración: contamos una pasada por nota. Una frase real ocupa varios tokens, y cada token es otra pasada.</p></section>
 
-<section id="una-pasada" class="lesson-section" aria-labelledby="pass-title"><p class="eyebrow">02 / UNA PASADA POR TOKEN</p><h2 id="pass-title">La red no puede pensar en silencio.</h2><p>Recuerda el capítulo 08: cada token nuevo sale de una pasada por la red, y esa pasada siempre tiene la misma longitud. No hay forma de «pensar un rato más» antes de escribir un token. Lo único que puede hacer es escribir más tokens.</p>
-<div id="pass-explainer" class="explainer">
-<ol class="stage-track"><li data-stage="1"><span>1</span>Una pasada</li><li data-stage="2"><span>2</span>De golpe</li><li data-stage="3"><span>3</span>Pensando</li><li data-stage="4"><span>4</span>Como tú</li></ol>
-<div class="stage-panel"><h3 class="stage-title"></h3><div class="stage-visual"></div><p class="stage-caption"></p></div>
-<div class="stepper-controls"><button type="button" class="button outline" data-step="prev">← Anterior</button><span class="step-count"></span><button type="button" class="button primary" data-step="next">Siguiente →</button><button type="button" class="button outline" data-step="play">▶ Reproducir</button></div>
+<section id="comparar" class="scene" aria-labelledby="compare-title"><h2 id="compare-title">Pensar acierta más, y gasta más.</h2>
+<p class="scene-lead">Los dos juegan la misma partida. Uno contesta de golpe; el otro apunta cada paso. Cada hoja de la mesa es un token.</p>
+<div class="scene-controls"><button type="button" id="match-next" class="button primary">Jugar una partida</button><button type="button" id="match-all" class="button outline">Jugar hasta 10</button><button type="button" id="match-reset" class="button outline">Empezar de nuevo</button><p class="desk-count"><strong id="match-count"></strong></p></div>
+<div class="match-question"><span id="match-start"></span><ol id="match-swaps" class="swap-list" aria-label="Los seis cambios"></ol><span id="match-truth"></span></div>
+<div class="match-desks">
+<div><div id="direct-seat" class="seat"></div><div id="direct-desk" class="paper-desk violet" role="img"></div><p class="desk-count"><strong id="direct-hits"></strong><span id="direct-tokens"></span></p></div>
+<div><div id="think-seat" class="seat"></div><div id="think-desk" class="paper-desk" role="img"></div><p class="desk-count"><strong id="think-hits"></strong><span id="think-tokens"></span></p></div>
 </div>
-<div class="lesson-note"><strong>Lo escrito es su papel de borrador.</strong> Cada token que escribe se convierte en algo que puede volver a leer. Así, un problema largo se parte en muchos pasos pequeños, y cada pasada solo tiene que dar uno.</div></section>
+<p id="match-status" class="scene-status"></p><p id="match-live" class="paper-live" aria-live="polite"></p>
+<div id="match-legend" class="paper-legend scene-fine"></div>
+<p class="scene-fine">Ilustración: las respuestas están escritas a mano para mostrar cómo se comporta cada forma; no las genera un modelo. El recuento de tokens es aproximado.</p></section>
 
-<section id="comparar" class="lesson-section" aria-labelledby="compare-title"><p class="eyebrow">03 / DE GOLPE O PENSANDO</p><h2 id="compare-title">La misma partida, dos formas de responder.</h2><p>Monta una partida y mira qué hace cada forma de responder. De golpe, la red tiene que decir el vaso final en un solo token. Pensando, escribe dónde está la bola tras cada cambio. Pulsa un paso para ver qué cambio mira al escribirlo.</p>
-<div class="panel"><div class="game-controls"><label>Empieza en el vaso<select id="game-start"></select></label><div id="game-swaps" class="swap-selects"></div><button id="game-random" type="button" class="button outline">Partida al azar</button></div>
-<div class="request-bubble shell-question"><span class="eyebrow">LA PREGUNTA</span><p id="game-question"></p></div>
-<div class="answer-compare"><div><span class="eyebrow">DE GOLPE · UNA PASADA</span><div id="game-direct" class="shell-answer"></div></div><div><span class="eyebrow">PENSANDO · UN PASO POR TOKEN</span><div id="game-think" class="shell-answer"></div></div></div></div>
-<p class="fine">Ilustración: las respuestas están escritas a mano para mostrar cómo se comporta cada forma, no las genera un modelo de verdad. De golpe, el vaso sale casi al azar.</p>
-<div class="panel"><span class="eyebrow">SI JUGARAN MIL PARTIDAS</span><div id="compare-bars" class="compare-bars"></div></div>
-<p class="fine">Ilustración: cifras hipotéticas y redondeadas, de un modelo pequeño como el del capítulo 09 entrenado con partidas de tres vasos. Lo importante es la forma: de golpe se queda cerca del azar; pensando acierta casi siempre.</p></section>
+<section id="equivocate" class="scene" aria-labelledby="mistake-title"><h2 id="mistake-title">Un paso mal, y lo demás lo sigue.</h2>
+<p class="scene-lead">Este es el borrador de la misma partida. Toca una nota para cambiar el vaso que dice: lo que viene después se escribe otra vez a partir de ella.</p>
+<div class="scene-controls"><button type="button" id="mistake-make" class="button primary">Estropear el paso 2</button><button type="button" id="mistake-reset" class="button outline">Dejarlo como estaba</button></div>
+<div class="paper-desk mistake-desk"><div id="mistake-notes" class="mistake-notes" role="group" aria-label="Notas del borrador"></div></div>
+<p id="mistake-status" class="scene-status"></p><p id="mistake-live" class="paper-live" aria-live="polite"></p>
+<p class="scene-fine">Ilustración: aquí la respuesta sigue siempre a los pasos. En los modelos grandes no siempre es así: un razonamiento escrito es una pista, no una prueba.</p></section>
 
-<section id="equivocate" class="lesson-section" aria-labelledby="mistake-title"><p class="eyebrow">04 / EQUIVÓCATE TÚ</p><h2 id="mistake-title">La respuesta sigue a los pasos.</h2><p>Con la misma partida, cambia uno de los pasos del razonamiento y deja que siga escribiendo desde ahí. Cada paso nuevo parte del anterior, también si el anterior está mal.</p>
-<div class="panel"><div class="ask-grid"><label>Paso que cambias<select id="mistake-step"></select></label><label>Vaso que escribes<select id="mistake-cup"></select></label></div>
-<div id="mistake-output" class="mistake-trail"></div><p class="fine">En gris, el razonamiento hasta tu cambio; con borde naranja, tu cambio; en verde, lo que escribe después.</p><p id="mistake-verdict" class="lesson-note"></p></div>
-<p class="fine">Ilustración: aquí la respuesta sigue siempre a los pasos porque así está escrito el ejemplo. Un modelo pequeño entrenado con estas partidas se comporta así; en los modelos grandes no siempre es así (sección 07).</p></section>
+<section id="premios" class="scene" aria-labelledby="reward-title"><h2 id="reward-title">Nadie le escribe los pasos: se premia acertar.</h2>
+<p class="scene-lead">Hay respuestas que un programa puede comprobar: una cuenta, un código que pasa sus pruebas o dónde está la bola. Con esos aciertos se puede entrenar.</p>
+<div class="scene-controls"><button type="button" id="reward-next" class="button primary"></button><button type="button" id="reward-reset" class="button outline">Empezar de nuevo</button><p class="desk-count"><strong id="reward-round"></strong></p></div>
+<div class="seat reward-seat"><div id="reward-robot"></div><div id="reward-speech" class="paper-speech"></div><div id="reward-checker" class="checker"></div></div>
+<div class="paper-desk blue reward-desk"><div class="reward-question"><span id="reward-start"></span><ol id="reward-swaps" class="swap-list" aria-label="Los seis cambios"></ol><strong id="reward-truth"></strong></div><div id="reward-notes" class="reward-notes"></div></div>
+<p id="reward-status" class="scene-status"></p><p id="reward-live" class="paper-live" aria-live="polite"></p>
+<p class="scene-fine">Ilustración: la partida y las respuestas están inventadas.</p></section>
 
-<section id="coste" class="lesson-section" aria-labelledby="cost-title"><p class="eyebrow">05 / LO QUE CUESTA PENSAR</p><h2 id="cost-title">Más tokens, más tiempo, más dinero.</h2><p>Pensar no es gratis. Cada paso es un token más que generar, y cada token nuevo mira a todos los anteriores (el coste del capítulo 09). Por eso los modelos que razonan tardan más en responder y cuestan más. Es como pedirle a alguien que te enseñe la cuenta entera: tardará más, pero acierta más.</p>
-<div class="panel"><div class="model-stats three"><div><span>Tokens de la respuesta directa</span><strong id="cost-direct">—</strong></div><div><span>Tokens pensando</span><strong id="cost-think">—</strong></div><div><span>Cuántas veces más</span><strong id="cost-ratio">—</strong></div></div><p class="fine">Ilustración: recuento aproximado para la partida de la sección 03. En los asistentes reales, un razonamiento puede ocupar cientos o miles de tokens. Merece la pena cuando el problema tiene varios pasos; para una pregunta sencilla, solo hace la respuesta más lenta.</p></div></section>
+<section class="scene" aria-labelledby="summary-title"><h2 id="summary-title">Tres ideas para llevar.</h2>
+<div class="idea-notes"><div class="paper-note"><strong>Escribir los pasos es su borrador.</strong><p>Parte un problema largo en pasos pequeños y puede releerlos.</p></div><div class="paper-note"><strong>Pensar cuesta.</strong><p>Más tokens, más tiempo y más dinero. Guárdalo para lo que tenga varios pasos.</p></div><div class="paper-note"><strong>Se aprende premiando lo que acierta.</strong><p>Y se puede acertar por suerte: comprueba el resultado, no te fíes solo de la explicación.</p></div></div></section>
 
-<section id="premios" class="lesson-section" aria-labelledby="reward-title"><p class="eyebrow">06 / APRENDER A PENSAR CON PREMIOS</p><h2 id="reward-title">Nadie le escribe los pasos: se premia acertar.</h2><p>Escribir miles de razonamientos a mano es caro. Pero hay problemas cuya respuesta se puede <strong>comprobar</strong>: un resultado de matemáticas, un programa que pasa sus pruebas, la bola del trile. Entonces basta con hacer el bucle del capítulo 10 con otro evaluador: el modelo escribe varias respuestas, se comprueba cuáles aciertan y se entrena con ellas.</p>
-<div id="reward-explainer" class="explainer">
-<ol class="stage-track"><li data-stage="1"><span>1</span>Una pregunta</li><li data-stage="2"><span>2</span>Varias respuestas</li><li data-stage="3"><span>3</span>Se comprueba</li><li data-stage="4"><span>4</span>Reentrenar</li><li data-stage="5"><span>5</span>La trampa</li><li data-stage="6"><span>6</span>Nueve vasos</li></ol>
-<div class="stage-panel"><h3 class="stage-title"></h3><div class="stage-visual"></div><p class="stage-caption"></p></div>
-<div class="stepper-controls"><button type="button" class="button outline" data-step="prev">← Anterior</button><span class="step-count"></span><button type="button" class="button primary" data-step="next">Siguiente →</button><button type="button" class="button outline" data-step="play">▶ Reproducir</button></div>
-</div>
-<p class="fine">Ilustración: la partida y las respuestas están inventadas.</p>
-<h3>¿Quién da los premios?</h3><p>Elige cómo se comprueba y mira cómo cambiaría el modelo ronda a ronda.</p>
-<div id="reward-modes" class="build-levels" role="group" aria-label="Quién da los premios"></div>
-<div class="model-layout"><div class="panel"><span class="eyebrow">RAZONAMIENTOS CORRECTOS EN CADA RONDA</span><div id="reward-chart" class="round-chart"></div><div class="round-axis"><span>ronda 1</span><span>ronda 12</span></div></div>
-<div class="panel"><div id="reward-stats" class="desk-stats"></div><p id="reward-verdict" class="lesson-note"></p></div></div>
-<p class="fine">Ilustración: curvas hipotéticas, dibujadas para mostrar la tendencia de cada forma de premiar; no son una medida.</p></section>
+<section id="saber-mas" class="scene" aria-labelledby="more-title"><h2 id="more-title">Para saber más</h2>
+<details class="paper-more"><summary>Monta tu propia partida</summary><div><div class="game-controls"><label>Empieza en el vaso<select id="game-start"></select></label><div id="game-swaps" class="swap-selects"></div><button id="game-random" type="button" class="button outline">Partida al azar</button></div><div id="game-result" class="own-result"></div><p>Ilustración: respuestas escritas a mano, como las de arriba.</p></div></details>
+<details class="paper-more"><summary>Qué cabe en una pasada</summary><div><ul>
+<li><strong>Siempre el mismo recorrido.</strong> La red mira los tokens anteriores, combina lo que encuentra y da una probabilidad para cada token siguiente.</li>
+<li><strong>Algo sí encadena.</strong> Una red grande resuelve varios pasos dentro de una pasada. Pero la pasada tiene un tamaño fijo, y los problemas no.</li>
+<li><strong>Con papel, busca y copia.</strong> Para cada nota le basta la nota anterior y el cambio que toca. Es justo lo que hace bien la atención (capítulo 09).</li>
+<li><strong>No siempre lo ves.</strong> Muchos asistentes esconden sus pasos o enseñan solo un resumen. Algunos sistemas usan además procesos internos que no son texto.</li></ul>
+<p>A ti te pasa lo mismo con 347 × 28: de cabeza cuesta; en papel, cada línea es una cuenta pequeña.</p><pre id="paper-sum" class="paper-sum" data-i18n-ignore></pre></div></details>
+<details id="coste" class="paper-more"><summary>Lo que cuesta pensar</summary><div><table class="cost-table"><thead><tr><th scope="col">Una partida</th><th scope="col">Tokens</th></tr></thead><tbody id="cost-body"></tbody></table><p>Ilustración: recuento aproximado. En los asistentes reales, un razonamiento puede ocupar cientos o miles de tokens, y cada token nuevo mira a todos los anteriores. Algunos te dejan elegir cuánto pensar: más para lo difícil, menos para lo sencillo.</p></div></details>
+<details class="paper-more"><summary>Si jugaran mil partidas</summary><div><div id="compare-bars" class="compare-bars"></div><p>Ilustración: cifras hipotéticas y redondeadas, de un modelo pequeño como el del capítulo 09 entrenado con partidas de tres vasos. Lo importante es la forma: de golpe se queda cerca del azar; pensando acierta casi siempre.</p></div></details>
+<details class="paper-more"><summary>¿Quién da los premios?</summary><div><p>Elige cómo se comprueba y mira cómo cambiaría el modelo ronda a ronda.</p><div id="reward-modes" class="paper-choices" role="group" aria-label="Quién da los premios"></div><p class="chart-title">Razonamientos correctos en cada ronda (%)</p><div id="reward-chart" class="round-chart" role="img"></div><div class="round-axis"><span>ronda 1</span><span>ronda 12</span></div><p id="reward-luck"></p><p id="reward-verdict" aria-live="polite"></p><p>Ilustración: curvas hipotéticas, dibujadas para mostrar la tendencia de cada forma de premiar; no son una medida.</p></div></details>
+<details class="paper-more"><summary>Por qué nueve vasos y no tres</summary><div><p>Con tres vasos, una respuesta inventada acierta una de cada tres veces. Con nueve, una de cada nueve. Cuantas más respuestas posibles, menos cuenta la suerte. Pero ni así se comprueban los pasos: hacen falta pruebas variadas y exigentes.</p></div></details>
+<details id="modelos-reales" class="paper-more"><summary>De aquí a los modelos que razonan</summary><div><ul>
+<li><strong>Premios comprobables.</strong> Se entrenan, en parte, con problemas de matemáticas y programación cuya respuesta se puede comprobar. Hay tantas respuestas posibles que acertar por suerte es raro.</li>
+<li><strong>Pensar no crea datos.</strong> Si la información no está en la pregunta ni en lo que aprendió, pensar más no la encuentra. Puede incluso justificar con seguridad una respuesta inventada.</li>
+<li><strong>No te fíes del razonamiento a ciegas.</strong> Hay estudios que muestran razonamientos escritos que no son la causa real de la respuesta. Léelo como una pista útil, no como una prueba.</li></ul></div></details></section>
 
-<section id="modelos-reales" class="lesson-section" aria-labelledby="real-title"><p class="eyebrow">07 / DE AQUÍ A LOS MODELOS QUE RAZONAN</p><h2 id="real-title">La misma idea, a otra escala.</h2>
-<div class="oddity-grid">
-<article><span>PREMIOS COMPROBABLES</span><h3>Aprender de lo que acierta</h3><p>Los modelos que razonan se entrenan, en parte, con problemas de matemáticas y programación cuya respuesta se puede comprobar. Hay tantas respuestas posibles que acertar por suerte es raro.</p></article>
-<article><span>COSTE</span><h3>Pensar más cuesta más</h3><p>Pueden escribir miles de tokens antes de responder. Algunos asistentes te dejan elegir cuánto pensar: más esfuerzo para problemas difíciles, menos para preguntas sencillas.</p></article>
-<article><span>LÍMITE</span><h3>Pensar no crea datos</h3><p>Si la información no está en la pregunta ni en lo que aprendió, pensar más no la encuentra. Puede incluso justificar con seguridad una respuesta inventada. Para eso hacen falta herramientas.</p></article>
-</div>
-<div class="lesson-note"><strong>No te fíes del razonamiento a ciegas.</strong> En el ejemplo de la sección 04 la respuesta sigue a los pasos. En los modelos grandes no siempre es así: hay estudios que muestran razonamientos escritos que no son la causa real de la respuesta. Léelo como una pista útil, no como una prueba.</div></section>
-
-<section class="lesson-section" aria-labelledby="summary-title"><p class="eyebrow">PARA LLEVAR</p><h2 id="summary-title">Tres ideas.</h2>
-<div class="takeaways"><div><span>1</span><strong>Cada token, una pasada.</strong><small>La red no puede pensar en silencio: lo que no cabe en una pasada no sale de golpe.</small></div><div><span>2</span><strong>Escribir los pasos parte el problema.</strong><small>Cada token solo tiene que dar un paso pequeño, y lee los anteriores.</small></div><div><span>3</span><strong>Se aprende premiando lo comprobable.</strong><small>Con cuidado: una respuesta con pasos falsos también puede acertar por suerte.</small></div></div></section>
-
-<section class="lesson-section chapter-bridge" aria-labelledby="bridge-title"><p class="eyebrow">LO QUE VIENE</p><h2 id="bridge-title">Ya sabes por qué ayuda pensar.</h2><p>Tokens, embeddings, atención, siguiente token, el ajuste que lo convierte en asistente y, ahora, el razonamiento: escribir los pasos para que cada token solo tenga que dar uno. Pero pensar no crea datos. Si el modelo necesita algo que no sabe, tiene que pedírselo a otro: eso son las herramientas.</p><a href="../tools/" class="button primary">Ir al capítulo 12 · Herramientas y agentes →</a></section>
+<section class="scene" aria-labelledby="bridge-title"><h2 id="bridge-title">Pensar no crea datos.</h2><p class="scene-lead">Si le falta el precio de hoy o lo que dice un archivo, por mucho que piense no lo sabrá. Tiene que pedirlo: para eso están las herramientas.</p><a href="../tools/" class="button primary">Ir al capítulo 12 · Herramientas y agentes →</a></section>
 </main>
 <footer><span>neural / labs · razonamiento</span><span>Partidas, respuestas y cifras inventadas como ilustración.</span></footer>
 <script type="module" src="./src/app.js"></script>

@@ -175,7 +175,7 @@ El capítulo 10 lo simplifica: el evaluador elige una respuesta y se reentrena c
 ### 🔵 La atención reparte, no elige
 [39:06](https://www.youtube.com/watch?v=wP1iQaprQ8s&t=2346s)
 
-Cada token no se queda solo con el token anterior «más relevante». Reparte su atención en porcentajes entre todos los anteriores y mezcla su información según esos pesos. Es lo que se ve en el capítulo 09 cuando «al» mira sobre todo a «desierto», pero no solo a él.
+Cada token no se queda solo con el token anterior «más relevante». Reparte su atención en porcentajes entre todos los anteriores y mezcla su información según esos pesos. Es lo que se ve en el capítulo 09 cuando «al» mira sobre todo a «mercado», pero no solo a él.
 
 ## IA 04 · Razonamiento, herramientas, caché y arnés
 

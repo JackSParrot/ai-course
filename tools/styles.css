@@ -1,0 +1,66 @@
+/* Chapter 12: orange paper is written by the model, blue by the program, yellow by a person and violet by strangers. */
+:root{--by-model:#f9dfcf;--by-program:#d7e5f1;--by-outside:#e9e2f4;--old-paper:#ead9ab}
+@media(prefers-color-scheme:dark){:root{--by-model:#ecc9b3;--by-program:#c3d5e4;--by-outside:#d8cfe8;--old-paper:#d6c390}}
+.two-desks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:8px}.two-desks.wide-left{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.two-desks>div{min-width:0;display:flex;flex-direction:column}.two-desks .paper-desk{flex:1;padding:24px}
+.two-desks .seat,#inject-seat{min-height:100px;padding:0 20px}.two-desks .paper-robot,.program-machine,#inject-seat .paper-robot{flex:none;width:96px}
+.program-machine{display:block;margin-bottom:-8px;filter:drop-shadow(3px 5px 4px var(--desk-shadow))}
+.program-gear{transform-box:fill-box;transform-origin:center}.program-machine.on .program-gear{animation:gear-turn 1.2s .1s ease-in-out}
+@keyframes gear-turn{to{transform:rotate(240deg)}}
+.two-desks .seat .paper-person{width:78px;margin:0 0 -8px}
+.scene-status{margin-top:18px;min-height:1.5em}
+/* What arrives after its cause. */
+.after{animation:arrive .35s .7s backwards}.after.last{animation-delay:1.3s}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}}
+.shop-question{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0;padding:9px 16px;border-radius:4px;background:var(--desk-note);color:var(--desk-ink);font-size:17px;box-shadow:2px 4px 8px var(--desk-shadow)}
+.shop-question b{font-size:13px;letter-spacing:.6px;color:#8b3b24}
+/* Papers, by author. */
+.paper-note.by-model{background:var(--by-model)}.paper-note.by-program{background:var(--by-program)}.paper-note.by-outside{background:var(--by-outside)}
+.paper-note.by-model b,.paper-note.by-program b,.paper-note.by-outside b{color:#4d4b44}
+.note-slots{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;min-height:120px}.note-slots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.note-slots .paper-note p{font-size:18px;line-height:1.35}
+.note-slots.two{height:100%}.note-slots.two .paper-note{display:flex;flex-direction:column;justify-content:center;text-align:center}.note-slots.two .paper-note p{font-size:22px}
+.paper-note.copy{margin-bottom:16px;padding:9px 14px}
+.note-slot{border:2px dashed rgba(255,255,255,.5);border-radius:6px}
+/* The catalogue. */
+.catalog{position:relative;border-radius:4px;overflow:hidden;background:var(--desk-sheet);color:var(--desk-ink);box-shadow:2px 5px 9px var(--desk-shadow);font-size:16px}
+.catalog.old{background:var(--old-paper)}
+.catalog>strong{display:block;padding:6px 14px;background:#45694a;color:#fff;font-size:14px}.catalog.old>strong{background:#735a22}
+.catalog>div{display:flex;justify-content:space-between;gap:12px;padding:5px 14px;line-height:1.4}.catalog>div+div{border-top:1px solid rgba(60,48,28,.18)}
+.catalog>div span:last-child{white-space:nowrap;font-weight:600}.catalog .used{background:#f3c65b;font-weight:600}.catalog .used span:first-child::before{content:'▸ '}
+.verdict{display:inline-block;margin:12px 0 0;padding:5px 14px;border-radius:6px;background:var(--desk-sheet);color:#275332;font-weight:600;font-size:15px}.verdict.bad{color:#8f2d1f}
+#lo-que-no-sabe .paper-desk{min-height:219px}
+/* You are the program. */
+.lie-choices{position:relative;display:grid;gap:9px}
+.paper-page .lie-choices .lie-choice{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:8px 14px;border:2px solid transparent;border-radius:6px;background:var(--by-program);color:var(--desk-ink);font-size:16px;text-align:left;box-shadow:1px 3px 6px var(--desk-shadow)}
+.paper-page .lie-choices .lie-choice:hover{color:var(--desk-ink);background:var(--by-program);border-color:var(--desk-ink)}.paper-page .lie-choices .lie-choice[aria-pressed=true]{color:var(--desk-ink);border-color:#b1603f;background:var(--desk-note)}
+.lie-choice span{white-space:nowrap;font-weight:600}
+/* The page with a hidden order. */
+#inyeccion .paper-choices{margin:0}.mark-toggle{display:inline-flex;align-items:center;gap:9px;min-height:42px;font-size:16px;color:var(--desk-title);cursor:pointer}.mark-toggle input{width:20px;height:20px;margin:0;accent-color:#b1603f}
+#inject-desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:22px;padding:26px}
+#inject-desk .paper-note{font-size:16px}#inject-desk .paper-note.result p{margin-top:4px}
+.review{padding:7px 10px;border:2px solid transparent;border-radius:6px}.review.used,.shop-line.used{background:#f3c65b}.review.used::before,.shop-line.used::before{content:'▸ '}
+.shop-line{border-radius:4px}
+.outside-tape{display:block;margin:-13px -16px 8px;padding:7px 16px;border-radius:4px 4px 0 0;background:#5d4b85;color:#fff;font-size:14px;font-weight:600}
+/* The agent: every row is one turn of the loop. */
+.agent-desk{min-height:398px}.turn-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.1fr);gap:12px}
+.turn-head{margin-bottom:8px;font-size:15px;font-weight:600;color:var(--desk-on)}#agent-log{position:relative}#agent-log .turn-row+.turn-row{margin-top:10px}
+.turn-row .paper-note{padding:9px 12px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}.turn-row .paper-note.goal{outline:3px solid #f3c65b}
+.turn-row .paper-note b{display:none}
+.agent-side>*{position:relative}.agent-side p{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--desk-on)}.agent-side .paper-choices{gap:7px;margin-bottom:14px}
+.paper-page .agent-side .paper-choice{min-height:38px;padding:6px 12px;background:var(--by-model);color:var(--desk-ink);overflow-wrap:anywhere;text-align:left}
+.paper-page .agent-side .paper-choice:disabled{opacity:.8;cursor:default}.paper-page .agent-side .paper-choice:disabled:hover{border-color:transparent}
+.paper-page .agent-side #agent-map{background:var(--desk-sheet)}.paper-page .agent-side .paper-choice:hover{color:var(--desk-ink);border-color:var(--desk-ink)}
+.folder-tree{margin-top:10px;padding:12px 14px;border-radius:4px;background:var(--desk-sheet);color:var(--desk-ink);font-size:14px;line-height:1.55}.folder-tree div{padding-left:calc(var(--depth)*16px)}.folder-tree .goal{font-weight:700}
+/* Folded details */
+.ask-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:12px 0}.ask-answers .paper-note p+p{margin-top:8px}
+.plain-text{padding:14px 16px;border-radius:4px;background:var(--desk-sheet);color:var(--desk-ink);font:16px/1.5 Consolas,monospace}
+@media(max-width:800px){
+ .two-desks,.two-desks.wide-left{grid-template-columns:minmax(0,1fr);gap:14px}.two-desks .paper-desk{padding:18px}
+ .two-desks .seat,#inject-seat{min-height:84px;padding:0 10px}.two-desks .paper-robot,.program-machine,#inject-seat .paper-robot{width:74px}.two-desks .seat .paper-person{width:60px}
+ #lo-que-no-sabe .paper-desk{min-height:0}
+ .note-slots.two .paper-note p{font-size:17px}.note-slots{gap:8px}.note-slots .paper-note{padding:9px 10px}.note-slots .paper-note b{font-size:11px;letter-spacing:0}.note-slots .paper-note p{font-size:15px}
+ #inject-desk{grid-template-columns:minmax(0,1fr);gap:12px;padding:18px}.ask-answers{grid-template-columns:minmax(0,1fr)}
+ .agent-desk{min-height:0}.turn-head{display:none}.turn-row{grid-template-columns:minmax(0,1fr);gap:6px}#agent-log .turn-row+.turn-row{margin-top:16px}.turn-row .paper-note b{display:block}.turn-row .paper-note:nth-child(2){margin-left:14px}.turn-row .paper-note:nth-child(3){margin-left:28px}
+}
+@media(prefers-reduced-motion:reduce){.after,.program-machine.on .program-gear{animation:none}}

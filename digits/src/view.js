@@ -2,6 +2,9 @@ import { getLanguage } from '../../i18n/i18n.js';
 import {sizes} from './model.js';
 const isDarkCanvas=canvas=>typeof getComputedStyle==='function'&&getComputedStyle(canvas).getPropertyValue('--plot-paper').trim()!=='';
 export const COLORS=['var(--chart-1,#da704b)','var(--chart-2,#64a4a0)','var(--chart-3,#9c89bf)','var(--chart-4,#b4a342)','var(--chart-5,#739cc0)','var(--chart-6,#c788a5)','var(--chart-7,#55955e)','var(--chart-8,#887465)'];
+// The five built-in networks have a name in each language; names typed by the user stay as they are.
+const PRESET_NAMES={Directa:'Direct',Compacta:'Compact',Equilibrada:'Balanced',Ancha:'Wide',Profunda:'Deep'};
+export const typeName=t=>getLanguage()==='en'&&/^preset-\d$/.test(t.id)&&PRESET_NAMES[t.name]||t.name;
 export const escapeHTML=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function drawPixels(canvas,pixels,cursor=null){const ctx=canvas.getContext('2d'),s=canvas.width/16;ctx.fillStyle='#142a29';ctx.fillRect(0,0,canvas.width,canvas.height);for(let i=0;i<256;i++){const v=pixels[i]/255;ctx.fillStyle=`rgb(${Math.round(20+v*217)},${Math.round(42+v*196)},${Math.round(41+v*180)})`;ctx.fillRect(i%16*s,Math.floor(i/16)*s,s,s);}ctx.strokeStyle='#8da89020';ctx.lineWidth=1;for(let i=0;i<=16;i++){ctx.beginPath();ctx.moveTo(i*s,0);ctx.lineTo(i*s,canvas.height);ctx.moveTo(0,i*s);ctx.lineTo(canvas.width,i*s);ctx.stroke();}if(cursor!==null){ctx.strokeStyle='#ff986f';ctx.lineWidth=2;ctx.strokeRect((cursor%16)*s+1,Math.floor(cursor/16)*s+1,s-2,s-2);}}
 // Full mode keeps every neuron at a readable spacing in a pannable world.

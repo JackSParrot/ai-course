@@ -1,4 +1,4 @@
-import {drawNetwork,networkLayout} from './view.js';
+import {drawNetwork,networkLayout,typeName} from './view.js';
 import {getLanguage} from '../../i18n/i18n.js';
 const $=id=>document.getElementById(id);
 
@@ -69,7 +69,7 @@ export class NetworkViewer{
  render(){
   const {network,trace,selected}=this,en=getLanguage()==='en',layer=network.layers[selected.layer];
   this.nodes=drawNetwork(this.canvas,network,trace,selected,true,this.camera);
-  $('network-full-shape').textContent=network.topology.name+' · '+network.sizes.join(' → ');
+  $('network-full-shape').textContent=typeName(network.topology)+' · '+network.sizes.join(' → ');
   $('network-zoom').textContent=Math.round(this.camera.scale*100)+'%';
   $('network-zoom-out').disabled=this.camera.scale<=.04;$('network-zoom-in').disabled=this.camera.scale>=2.5;
   const picker=$('network-full-layer');

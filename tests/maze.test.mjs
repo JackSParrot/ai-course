@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import english from '../i18n/en.js';
 import { ARROWS, MOVES, MAZES, DNA_LENGTH, ARCHIVE_LIMIT, Random, Evolution, copyMaze, validateMaze, distancesToGoal, evaluateDNA, routeSignature, rankWeights, selectParent, crossAndMutate, exportExperiment, restoreExperiment } from '../maze/src/evolution.js';
 
 function solution(maze) {
@@ -138,4 +140,24 @@ test('maze edits must preserve a route and do not mutate presets', () => {
   maze.cells[1]='#.#'+ '#'.repeat(maze.width-3); maze.cells[2]='#'.repeat(maze.width);
   assert.throws(()=>validateMaze(maze),/aislado/);assert.deepEqual(MAZES[0],original);
   assert.equal(Object.keys(ARROWS).length,4);
+});
+
+const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
+test('the chapter 05 page leads to the cars as chapter 06, keeps every tool and ends with three ideas', async () => {
+  const html = await read('maze/index.html');
+  assert.match(html, /href="\.\.\/cars\/"[^>]*>Ir al capítulo 06/); assert.doesNotMatch(html, /Capítulo 04/i);
+  for (const id of ['next', 'auto', 'playback-speed', 'generation-view', 'playhead', 'show-distances', 'own-keys', 'wheel', 'family', 'edit-canvas', 'undo-wall', 'apply-maze', 'settings', 'mutation-rate', 'seed', 'population']) assert.ok(html.includes(`id="${id}"`), id);
+  for (const idea of ['Se prueba mucho y se conserva lo que funciona mejor.', 'Nosotros decidimos qué es «mejor».', 'Repetir suele mejorar, pero no lo garantiza.']) assert.ok(html.includes(idea), idea);
+});
+test('every text of the chapter 05 page has an English translation, and its script carries its own', async () => {
+  const html = (await read('maze/index.html')).replace(/<script[\s\S]*?<\/script>/g, '');
+  const texts = [...html.matchAll(/>([^<]+)</g), ...html.matchAll(/(?:aria-label|title)="([^"]+)"/g)].map(m => m[1].trim()).filter(t => /[a-záéíóúñ]/i.test(t));
+  for (const text of texts) assert.ok(Object.hasOwn(english, text), text);
+  // Every sentence in the script goes through say('…', '…') with its English beside it.
+  const source = await read('maze/src/app.js'), pair = /say\(('[^']*'|`[^`]*`), ('[^']*'|`[^`]*`)\)/g;
+  assert.ok([...source.matchAll(pair)].length > 80, 'the script is bilingual');
+  const loose = [...source.replace(pair, '').matchAll(/['`]([^'`\n]*)['`]/g)].map(m => m[1])
+    .filter(t => /[a-záéíóúñ]{3,}\s+[a-záéíóúñ]{2,}|[áéíóúñ¿¡«]/i.test(t) && !/\$\{|=>/.test(t) && !/^[a-z0-9 -]+$/.test(t));
+  // The name saved with an edited maze is data: the settings menu translates it.
+  assert.deepEqual(loose.filter(t => t !== 'Mi laberinto'), []);
 });

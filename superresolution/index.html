@@ -1,1 +1,87 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Neural Labs · Superresolución</title><link rel="stylesheet" href="../autoencoder/styles.css"></head><body data-image-task="superresolution"><header><a href="../">neural / <b>labs</b></a><span>CAPÍTULO 04 · SUPERRESOLUCIÓN</span></header><main id="image-lab"></main><script type="module" src="./src/app.js"></script></body></html>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17372e"><title>Superresolución — Plausible no es cierto</title><link rel="icon" href="../digits/favicon.svg"><link rel="stylesheet" href="../tokens/paper.css"><link rel="stylesheet" href="../autoencoder/styles.css"></head><body class="paper-page" data-image-task="superresolution">
+<main>
+<section id="ampliar" class="scene" aria-labelledby="main-title"><h1 id="main-title">Ampliar es fácil. Acertar el detalle, no.</h1>
+<p class="scene-lead">Encogemos un dibujo y tapamos el original. ¿Puede una red proponer los puntos que faltan?</p>
+<div class="scene-controls" data-i18n-ignore><button type="button" id="main-next" class="button primary"></button><button type="button" id="main-pause" class="button outline" hidden></button><button type="button" id="main-more" class="button outline" hidden></button><button type="button" id="main-reset" class="button outline"></button><div class="rounds"><p id="main-rounds"></p><progress id="main-progress" max="30" value="0"></progress></div></div>
+<div class="paper-desk photo-row enlarge">
+<figure class="photo tiny"><canvas id="main-input" width="512" height="512" role="img" aria-label="Dibujo pequeño"></canvas><figcaption>La pequeña<small>32 × 32 puntos</small></figcaption></figure>
+<figure id="nearest-photo" class="photo"><canvas id="main-nearest" width="512" height="512" role="img" aria-label="Ampliación repitiendo puntos"></canvas><figcaption>Repetir puntos<small id="main-nearest-note" data-i18n-ignore></small></figcaption></figure>
+<figure id="output-photo" class="photo"><span id="upscaler" class="photo-robot"></span><canvas id="main-output" width="512" height="512" role="img" aria-label="Propuesta de la red"></canvas><figcaption>La red<small id="main-output-note" data-i18n-ignore></small></figcaption></figure>
+<figure id="original-photo" class="photo"><canvas id="main-original" width="512" height="512" role="img" aria-label="Dibujo original"></canvas><figcaption>El original<small>64 × 64 puntos</small></figcaption></figure>
+</div>
+<p id="main-status" class="scene-status" data-i18n-ignore></p><p id="main-live" class="paper-live" aria-live="polite" data-i18n-ignore></p>
+</section>
+
+<section id="comparar" class="scene" aria-labelledby="compare-title"><h2 id="compare-title">Suele acertar más. No siempre.</h2>
+<p class="scene-lead">Comparamos la red con dos reglas fijas en 24 dibujos que no usó para practicar. Toca cualquiera.</p>
+<div class="practice-gate" data-i18n-ignore></div>
+<div class="scene-controls" data-i18n-ignore><button type="button" id="compare-next" class="button primary"></button><p id="compare-tally" class="desk-count"></p></div>
+<div id="compare-chips" class="compare-chips" role="group" aria-label="Elige un dibujo de prueba" data-i18n-ignore></div>
+<div class="paper-desk blue photo-row four">
+<figure class="photo" data-method="nearest"><canvas id="compare-nearest" width="512" height="512" role="img" aria-label="Ampliación repitiendo puntos"></canvas><figcaption>Repetir puntos<small data-i18n-ignore></small></figcaption></figure>
+<figure class="photo" data-method="bilinear"><canvas id="compare-bilinear" width="512" height="512" role="img" aria-label="Ampliación mezclando vecinos"></canvas><figcaption>Mezclar vecinos<small data-i18n-ignore></small></figcaption></figure>
+<figure class="photo" data-method="network"><canvas id="compare-network" width="512" height="512" role="img" aria-label="Propuesta de la red"></canvas><figcaption>La red<small data-i18n-ignore></small></figcaption></figure>
+<figure class="photo"><canvas id="compare-original" width="512" height="512" role="img" aria-label="Dibujo original"></canvas><figcaption>El original</figcaption></figure>
+</div>
+<p id="compare-status" class="scene-status" data-i18n-ignore></p><p id="compare-live" class="paper-live" aria-live="polite" data-i18n-ignore></p>
+</section>
+
+<section id="camiseta" class="scene" aria-labelledby="shirt-title"><h2 id="shirt-title">¿De rayas o lisa? Nadie puede saberlo.</h2>
+<p class="scene-lead">Dos camisetas distintas. Encógelas y mira lo que queda.</p>
+<div class="practice-gate" data-i18n-ignore></div>
+<div class="scene-controls" data-i18n-ignore><button type="button" id="shirt-next" class="button primary"></button></div>
+<div class="paper-desk violet shirts">
+<figure class="photo"><canvas id="shirt-striped" width="512" height="512" role="img" aria-label="Camiseta de rayas"></canvas><figcaption>De rayas</figcaption></figure>
+<figure class="photo"><canvas id="shirt-plain" width="512" height="512" role="img" aria-label="Camiseta lisa"></canvas><figcaption>Lisa</figcaption></figure>
+<figure id="shirt-small-a" class="photo"><canvas width="512" height="512" role="img" aria-label="Camiseta de rayas, encogida"></canvas><figcaption>Encogida</figcaption></figure>
+<figure id="shirt-small-b" class="photo"><canvas width="512" height="512" role="img" aria-label="Camiseta lisa, encogida"></canvas><figcaption>Encogida</figcaption></figure>
+<figure id="shirt-result" class="photo"><canvas id="shirt-output" width="512" height="512" role="img" aria-label="Propuesta de la red"></canvas><figcaption>La red, para las dos</figcaption></figure>
+</div>
+<p id="shirt-status" class="scene-status" data-i18n-ignore></p><p id="shirt-live" class="paper-live" aria-live="polite" data-i18n-ignore></p>
+<p class="scene-fine">Ilustración: las camisetas están dibujadas para el ejemplo. La reducción y la propuesta de la red son reales.</p>
+</section>
+
+<section id="tu-dibujo" class="scene" aria-labelledby="draw-title"><h2 id="draw-title">Tu dibujo no tiene original.</h2>
+<p class="scene-lead">Dibuja en pequeño y deja que la red lo amplíe. Esta vez no hay nada que destapar.</p>
+<div class="practice-gate" data-i18n-ignore></div>
+<div class="draw-bar"><div id="draw-samples" class="paper-choices" role="group" aria-label="Elige un dibujo" data-i18n-ignore></div><div id="draw-tools" class="paper-choices" role="group" aria-label="Elige el lápiz" data-i18n-ignore></div></div>
+<div class="paper-desk photo-row four">
+<figure class="photo"><canvas id="draw-input" class="drawable" width="512" height="512" role="img" aria-label="Zona de dibujo"></canvas><figcaption>Dibuja aquí</figcaption></figure>
+<figure class="photo"><canvas id="draw-nearest" width="512" height="512" role="img" aria-label="Ampliación repitiendo puntos"></canvas><figcaption>Repetir puntos</figcaption></figure>
+<figure class="photo"><canvas id="draw-bilinear" width="512" height="512" role="img" aria-label="Ampliación mezclando vecinos"></canvas><figcaption>Mezclar vecinos</figcaption></figure>
+<figure class="photo"><canvas id="draw-output" width="512" height="512" role="img" aria-label="Propuesta de la red"></canvas><figcaption>La red</figcaption></figure>
+</div>
+<p id="draw-status" class="scene-status" data-i18n-ignore></p><p id="draw-live" class="paper-live" aria-live="polite" data-i18n-ignore></p>
+</section>
+
+<section class="scene" aria-labelledby="summary-title"><h2 id="summary-title">Tres ideas para llevar.</h2>
+<div class="idea-notes"><div class="paper-note"><strong>Ampliar no recupera lo perdido.</strong><p>La red propone un detalle a partir de lo que practicó.</p></div><div class="paper-note"><strong>Compara siempre con algo sencillo.</strong><p>Puede ganar en promedio y fallar en tu imagen.</p></div><div class="paper-note"><strong>Plausible no es cierto.</strong><p>Con los chats pasa algo parecido: una respuesta convincente puede ser falsa. Compruébala.</p></div></div></section>
+
+<section id="saber-mas" class="scene" aria-labelledby="more-title"><h2 id="more-title">Para saber más</h2>
+<details class="paper-more"><summary>Cómo practica: parejas de dibujos</summary><div><ul>
+<li><strong>Cada pareja sale de un solo dibujo.</strong> Partimos de 64 × 64 puntos y cambiamos cada bloque de 2 × 2 por su media. La pequeña es la entrada; la grande, la respuesta.</li>
+<li><strong>No sirve la red del capítulo 03.</strong> Su segunda mitad esperaba un resumen aprendido, no una imagen pequeña.</li>
+<li><strong>Las dos reglas fijas.</strong> Repetir puntos se llama «vecino más próximo». Mezclar vecinos es la interpolación bilineal: suaviza los escalones y también el detalle.</li></ul></div></details>
+<details class="paper-more"><summary>Cómo es esta red</summary><div><p class="route" data-i18n-ignore>32×32 → 32×32×8 → 64×64×8 → <strong>64×64</strong></p><p>Ocho filtros de 3 × 3 recorren la imagen pequeña y crean ocho mapas. La red los amplía repitiendo valores y otro filtro los combina en la imagen final. Son 153 parámetros. Los filtros se explican en el capítulo 03.</p></div></details>
+<details class="paper-more"><summary>Si quieres usarlo con tus imágenes</summary><div><ul>
+<li>Practica con ejemplos del mismo estilo y reserva algunos para evaluar.</li>
+<li>Compara con un método sencillo y revisa los detalles añadidos.</li>
+<li>En pixel art, suavizar un borde puede estropear algo hecho a propósito: el menor error no siempre es lo que quieres.</li></ul></div></details>
+<details class="paper-more" id="training-fold"><summary>La práctica, paso a paso</summary><div><p>Una vuelta son las 128 parejas de práctica. Tras cada grupo de 8, la red ajusta un poco sus pesos. La gráfica mide el error en otros 24 dibujos que no usa para practicar: cuanto más bajo, mejor.</p>
+<div class="toolbar"><button type="button" id="step">Dar una vuelta</button><button type="button" id="save-network">Guardar esta red</button><label>Dibujo de prueba <input id="example-index" type="number" min="1" max="24" value="2"></label></div>
+<p id="training-status" data-i18n-ignore></p><p id="save-status" role="status" data-i18n-ignore></p>
+<svg id="loss-chart" viewBox="0 0 640 200" role="img" data-i18n-ignore></svg><p id="chart-note" class="chart-legend" data-i18n-ignore></p></div></details>
+<details class="paper-more" id="viewer-fold"><summary>Todas las capas y todas las neuronas</summary><div id="viewer-host"></div></details>
+<details class="paper-more"><summary>Datos y límites del experimento</summary><div><ul>
+<li>Los dibujos se generan en este navegador: 128 para practicar, 24 para medir y 24 de prueba. Ninguno se repite.</li>
+<li>La diferencia que se muestra es el error cuadrático medio entre puntos (MSE), multiplicado por 10.000.</li>
+<li>Con fotografías, ruido u otra forma de encoger, los resultados pueden ser peores.</li>
+<li>Los filtros son de 3 × 3 con relleno de ceros. Las capas ocultas usan tanh y la salida, sigmoid.</li>
+<li>Guardar conserva los pesos en este navegador. Al recuperarlos se reinicia el estado del optimizador (Adam).</li></ul></div></details></section>
+
+<section class="scene" aria-labelledby="bridge-title"><h2 id="bridge-title">¿Se puede aprender sin red neuronal?</h2><p class="scene-lead">En el próximo capítulo buscaremos la salida de un laberinto por evolución: probar, elegir y volver a probar.</p><a href="../maze/" class="button primary">Ir al capítulo 05 · Algoritmos genéticos →</a></section>
+</main>
+<footer><span>neural / labs · superresolución</span><span>La red practica de verdad en tu navegador, sin enviar nada.</span></footer>
+<script type="module" src="./src/app.js"></script>
+</body></html>

@@ -1,0 +1,68 @@
+/* Chapter 09: a story laid out as cards, strokes that show who looks at whom, an exam and a wall of glances. */
+.story-desk{display:grid;align-content:center;min-height:170px;padding:26px 28px}
+.story-desk.tall{padding-top:118px}
+.story-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.story-links path{fill:none;stroke:#b1603f;stroke-linecap:round}
+.story-links path.weak{stroke:#fffdf6}
+.story-links path.broken{stroke:#fffdf6;stroke-width:4;stroke-dasharray:3 11}
+.story-links path.fresh{animation:link-in .5s backwards}
+@keyframes link-in{from{opacity:0}}
+.story-strip{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 7px;margin:0;padding:0;list-style:none}
+.story-strip li{display:grid;justify-items:center;gap:3px}
+.story-card{display:grid;place-items:center;min-width:26px;min-height:46px;padding:6px 9px;border:2px solid transparent;border-radius:5px;background:var(--desk-sheet);color:var(--desk-ink);font:600 18px/1.2 var(--desk-serif);box-shadow:1px 3px 5px var(--desk-shadow);transition:background-color .3s,color .3s,transform .3s}
+.paper-page .story-strip button.story-card{border-color:transparent;background:var(--desk-sheet);color:var(--desk-ink)}
+.story-strip button.story-card:hover{transform:translateY(-3px)}
+.story-strip small{min-height:18px;font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;color:var(--desk-on)}
+.story-card.start{font:italic 14px/1.2 var(--desk-serif)}
+.story-card.hidden{color:transparent;background:#c9c0aa repeating-linear-gradient(45deg,transparent 0 5px,rgba(70,60,40,.16) 5px 7px)}
+.story-card.window{border-color:#b1603f;background:var(--desk-note)}
+.paper-page .story-strip .story-card.asker{border-color:#b1603f;background:var(--desk-note);transform:translateY(-4px)}
+.paper-page .story-strip .story-card.clue{border-color:#2f6a43;background:#d6ebd3;color:#18361f}
+.paper-page .story-strip .story-card.later{opacity:.45}
+.story-card.blank{min-width:62px;border:2px dashed var(--desk-soft);background:var(--desk-sheet)}
+.story-strip .share{padding:0 4px;border-radius:9px;background:var(--desk-sheet);color:var(--desk-ink)}
+.story-strip .share.top{background:#b1603f;color:#fff}
+/* The badges fit under the narrowest card, so the row does not move when they appear. */
+.tall .story-strip{gap:14px 5px}.tall .story-strip li{min-width:35px}.tall .story-card{padding:6px;font-size:17px}.tall .story-strip small{margin:0 -5px;font-size:12px}
+/* 1 · the window */
+#problema .scene-controls,#como-funciona .scene-controls,#comparar .scene-controls,#hacia-chatgpt .scene-controls{margin-top:0}
+.scene-controls .desk-count{margin:0 0 0 auto}
+#problem-seat{margin-top:12px}#problem-status,#ask-status,#compare-status,#map-status,#scale-status{min-height:3em;margin-top:18px}
+.place-options{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:5px}.place-options span{padding:1px 9px;border-radius:9px;background:var(--desk-note)}
+/* 2 · asking */
+#ask-desk{margin-top:16px;min-height:330px;align-content:end;gap:20px}
+.ask-note{justify-self:end;width:min(560px,100%);min-height:86px}
+.mix-bar{display:flex;height:34px;margin-top:4px;border-radius:5px;background:#e4dcc6}
+.mix-bar i{display:grid;place-items:center;min-width:0;overflow:hidden;border-right:1px solid #fffdf6;background:#cdbf9c;color:var(--desk-ink);font:600 14px var(--desk-serif);white-space:nowrap}
+.mix-bar i.top{background:#b1603f;color:#fff}
+#ask-train,#map-train{display:inline-block;margin-top:2px}#map-train{margin-top:16px}#ask-train[hidden],#map-train[hidden]{display:none}
+/* 3 · the exam */
+.lap-bar{height:10px;margin:14px 0 4px;border-radius:5px;overflow:hidden;background:var(--desk-line)}.lap-bar span{display:block;height:100%;width:0;background:#b1603f}
+.exam-desks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+.exam-desks .seat{padding:0 16px}.exam-desks .seat .paper-robot{width:96px}
+.exam-desks .desk-count{margin-top:14px}
+.exam-desk{padding:24px 26px 34px}
+.exam-grid{position:relative;display:grid;grid-template-rows:repeat(6,1fr);grid-template-columns:repeat(20,minmax(0,1fr));grid-auto-flow:column;gap:4px;height:168px}
+.exam-grid i{display:grid;place-items:center;border:1px solid rgba(255,253,246,.65);border-radius:2px;font:700 13px/1 'Segoe UI',Arial,sans-serif}
+.exam-grid i.right{border-color:var(--desk-sheet);background:var(--desk-sheet);color:#2f6a43;box-shadow:1px 2px 3px rgba(45,38,25,.35);animation:exam-in .3s backwards}
+@keyframes exam-in{from{opacity:0;transform:translateY(-14px)}}
+.chance-mark{position:absolute;top:-10px;bottom:-12px;left:20%;border-left:3px dashed #fffdf6;margin-left:-2px}
+.chance-mark span{position:absolute;bottom:-14px;left:0;transform:translateX(-30%);padding:1px 9px;border-radius:9px;background:var(--desk-sheet);color:var(--desk-ink);font-size:13px;white-space:nowrap;box-shadow:1px 2px 4px var(--desk-shadow)}
+/* 4 · the map */
+#map-desk{margin-top:16px;min-height:246px}
+.answer-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:4px}
+.answer-notes strong{font:600 22px/1.3 var(--desk-serif)}
+.paper-page .two-bars h3{margin:12px 0 4px;font-size:16px;color:var(--desk-title)}
+.matrix-scroll{overflow-x:auto;padding:4px}
+.matrix-scroll .attention-matrix{max-width:720px}
+.paper-page .attention-matrix .cell:not(.future){background:rgba(177,96,63,calc(.06 + var(--weight)*.94))}
+@media(prefers-color-scheme:dark){.paper-page .attention-matrix .cell:not(.future){background:rgba(237,179,147,calc(.06 + var(--weight)*.94))}}
+.paper-page .attention-matrix .row-label{background:transparent}
+/* 5 · scale */
+.scale-desk{display:grid;place-items:center;margin-top:16px;padding:24px}.scale-desk canvas{display:block;border:0;background:none;width:100%;height:400px}
+#story-chart{max-width:720px}.paper-more .stage-track{overflow-y:hidden}
+.paper-more .stage-panel{min-height:0}
+@media(max-width:800px){.story-desk{padding:20px 14px;min-height:0}.story-desk.tall{padding-top:30px}.story-strip{gap:12px 5px}.story-card{min-height:38px;padding:4px 7px;font-size:16px}.tall .story-card{padding:4px 5px;font-size:16px}
+ #ask-desk{min-height:0}.exam-desks{grid-template-columns:1fr;gap:26px}.exam-desk{padding:20px 14px 32px}.exam-grid{gap:3px;height:132px}.exam-grid i{font-size:10px}
+ .answer-notes{grid-template-columns:1fr;gap:14px;margin-top:16px}#ask-train{margin-top:14px}.scene-controls .desk-count{margin:0}.scale-desk{padding:18px 12px}.scale-desk canvas{height:320px}#problem-seat{min-height:104px}}
+@media(prefers-reduced-motion:reduce){.story-links path.fresh,.exam-grid i.right{animation:none}.story-card{transition:none}}

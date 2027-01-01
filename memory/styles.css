@@ -1,0 +1,75 @@
+/* Chapter 16: two days, a desk that fills up, an archive outside the desk, and a map in levels. */
+.scene .scene-controls{margin-top:0}
+.scene-controls .scene-status{flex:1 1 420px;min-height:3em;display:flex;align-items:center}
+.scene-controls .button{white-space:nowrap}
+.scene .scene-status strong{color:inherit}
+/* 1 and 3 · one desk per conversation */
+.day-desks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;margin-top:8px}
+.day-desks.with-archive{grid-template-columns:minmax(0,1fr) 208px minmax(0,1fr);gap:22px;align-items:end}
+.day{transition:opacity .4s}
+.day .seat{min-height:118px;padding:0 16px;gap:14px}.day .seat .paper-robot{width:100px}.day .seat .paper-person{width:84px}
+.day .seat .paper-speech{font-size:15px;padding:11px 15px}
+.day .paper-desk{display:grid;align-content:center;gap:12px;height:212px;padding:50px 24px 20px}
+.day.waiting{opacity:.68}
+.day-name{position:absolute;top:20px;left:24px;padding:2px 12px;border-radius:10px;background:var(--desk-sheet);color:var(--desk-ink);font-size:13px;box-shadow:1px 2px 4px var(--desk-shadow)}
+.day .desk-empty{margin:0;text-align:center;font-size:15px;color:var(--desk-on)}
+.day.closed .paper-robot{opacity:.45;filter:none}.day.closed .paper-desk>.paper-note{opacity:.8}
+.paper-speech mark{background:none;color:var(--desk-red);font-weight:700;text-decoration:underline wavy;text-underline-offset:4px}
+.archive{display:grid;align-content:end}
+.archive-slot{display:grid;align-items:end;min-height:120px;margin:0 14px -12px}
+.archive-slot .paper-note{padding-bottom:22px;font-size:14px}
+.drawer{position:relative;z-index:1;display:grid;justify-items:center;align-content:center;gap:9px;height:92px;border-radius:12px;background:#a9713f;color:#fffaf0;box-shadow:0 10px 20px var(--desk-shadow),inset 0 0 0 5px rgba(255,255,255,.14)}
+.drawer span{padding:3px 12px;border-radius:4px;background:#fffdf6;color:#2b332e;font-size:14px;font-weight:600}
+.drawer::after{content:'';width:50px;height:9px;border-radius:9px;background:#5b3a1e}
+/* 2 · everything on one desk */
+.gauge-desk{height:clamp(200px,27vh,320px)}
+.half-mark{position:absolute;top:0;bottom:0;left:50%;border-left:3px dashed rgba(255,253,246,.9);pointer-events:none}
+.half-mark span{position:absolute;bottom:-11px;left:0;transform:translateX(-50%);padding:2px 10px;border-radius:10px;background:var(--desk-sheet);color:var(--desk-ink);font-size:13px;white-space:nowrap;box-shadow:1px 2px 4px var(--desk-shadow)}
+#llena .desk-count{margin:0 0 0 auto}#full-desk{margin-top:22px}#full-status{min-height:3em;margin-top:20px}
+.load-choices{margin-top:6px}.paper-page .load-choices .paper-choice{display:grid;gap:1px;text-align:left}.load-choices small{font-size:13px;font-weight:400;color:var(--desk-soft)}
+.paper-choice i{margin-right:7px;font-style:normal}
+.overflow-badge{position:absolute;right:-8px;top:-16px;z-index:2;padding:7px 14px;border-radius:6px;background:var(--desk-red);color:#fff;font-weight:600;font-size:15px;transform:rotate(3deg);box-shadow:2px 4px 8px var(--desk-shadow)}
+/* 4 · the index on the desk */
+#indice{overflow-x:clip;overflow-clip-margin:24px} /* notes fly in from the drawer at the right edge */
+#indice .paper-choices{margin-bottom:14px}
+.index-layout{display:grid;grid-template-columns:minmax(0,1fr) 208px;gap:26px;align-items:end;margin-top:8px}
+.index-layout .seat .paper-robot{width:100px}
+.index-desk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;min-height:334px;padding:26px 24px;align-items:start}
+.index-sheet{padding:12px 14px}.index-line{padding:4px 9px;border-left:4px solid transparent;border-radius:3px;font-size:14px;line-height:1.4}
+.index-line.picked{border-color:#b1603f;box-shadow:none;background:var(--desk-note);font-weight:600}
+.index-line.rest{color:var(--desk-soft)}
+.index-notes{display:grid;gap:12px}.index-notes .paper-note{padding:10px 14px;font-size:14px}
+.archive-tabs{display:flex;gap:6px;align-items:end;padding:0 6px}.archive-tabs i{flex:1;height:44px;border-radius:5px 5px 0 0;background:var(--desk-note);box-shadow:1px 2px 4px var(--desk-shadow)}.archive-tabs i:nth-child(even){height:56px;background:var(--desk-sheet)}
+.stacks{display:grid;gap:10px;margin-top:20px}
+.stack-row{display:grid;grid-template-columns:230px 1fr;gap:4px 18px;align-items:center;color:var(--desk-title);font-size:15px}
+.stack-row strong{display:block;font:600 19px/1.3 var(--desk-serif)}
+.stack{display:flex;flex-wrap:wrap;gap:3px}.stack .paper-sheet{position:static;transform:none;width:13px;flex:none}
+/* 5 · the map */
+#map-seat .paper-robot{width:100px}
+.map-desk{padding:26px 24px}.map-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;min-height:276px;align-items:start}
+.map-columns .paper-note{padding:12px 14px}
+.map-row{background:none;color:inherit;padding:2px 9px;border-left:4px solid transparent;border-radius:3px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.map-row.picked{border-color:#b1603f;box-shadow:none;background:#ffe9a8;font-weight:600}
+.map-columns .paper-note.found{padding:9px 13px;font-size:14px}.map-found{display:grid;gap:10px}
+.stacks-title{margin:22px 0 -8px;font:600 19px/1.3 var(--desk-serif);color:var(--desk-title)}
+/* Folded details */
+.note-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0 16px}
+.note-files pre{margin:6px 0 0;padding:14px 16px;border-radius:4px;background:var(--desk-sheet);color:var(--desk-ink);font:14px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:2px 4px 8px var(--desk-shadow)}
+.sums-scroll{overflow-x:auto}.sums{width:100%;border-collapse:collapse;margin:0 0 12px}.sums :is(th,td){padding:7px 8px;border-bottom:1px solid var(--desk-line);text-align:right;font-size:15px;background:none;color:inherit}.sums :is(th,td):first-child{text-align:left}
+@media(max-width:800px){
+ .scene-controls .scene-status{flex-basis:100%;min-height:4.5em;align-items:flex-start}
+ #llena .desk-count{margin:0;width:100%}#full-status{min-height:6em}.gauge-desk{height:210px}
+ .day-desks,.day-desks.with-archive{grid-template-columns:minmax(0,1fr);gap:16px}
+ .day .seat{min-height:78px;padding:0 8px;gap:12px}.day .seat .paper-robot{width:70px}.day .seat .paper-person{width:52px}.day .seat .paper-speech{font-size:14px;padding:9px 12px}
+ .day .paper-desk{height:auto;min-height:118px;padding:44px 16px 16px;gap:8px}.day .paper-note{padding:9px 12px;font-size:14px}
+ .day-name{top:13px;left:16px}
+ .archive{width:min(230px,80%);margin:0 auto}.with-archive .archive-slot{min-height:84px}.drawer{height:62px;gap:6px}
+ .index-layout{grid-template-columns:minmax(0,1fr);gap:14px}.index-layout .archive{order:-1}.index-layout .archive-slot{min-height:56px}.index-layout .seat .paper-robot,#map-seat .paper-robot{width:70px}
+ .index-desk{grid-template-columns:minmax(0,1fr);padding:18px 16px;gap:14px;min-height:0}
+ .map-desk{padding:18px 16px}.map-columns{grid-template-columns:minmax(0,1fr);gap:12px;min-height:0}
+ /* Once a line is picked, the rest of its list folds so the next paper stays in view. */
+ .paper-note:has(.picked)>:is(.map-row,.index-line):not(.picked){display:none}
+ .stack-row{grid-template-columns:minmax(0,1fr)}.stack .paper-sheet{width:11px}
+ .note-files{grid-template-columns:minmax(0,1fr)}.overflow-badge{right:0}
+}
+@media(prefers-reduced-motion:reduce){.day{transition:none}}

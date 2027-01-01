@@ -9,56 +9,62 @@ const capital = text => text[0].toUpperCase() + text.slice(1);
 
 const ES = {
   colors: ['rojo', 'azul', 'verde', 'amarillo', 'blanco', 'negro'],
-  car: ['gira a la izquierda', 'gira a la derecha', 'acelera en la recta', 'frena antes de la curva', 'choca contra la pared', 'llega a la meta', 'sale de la pista', 'adelanta al coche {color2}'],
-  neuron: ['suma sus entradas', 'multiplica cada entrada por su peso', 'se activa si la suma es positiva', 'añade el sesgo a la suma', 'envía su salida a la siguiente capa', 'no cambia sus pesos al conducir'],
-  player: ['encuentra', 'recoge', 'pierde', 'guarda', 'compra', 'usa'],
-  item: ['una espada', 'la llave dorada', 'el mapa del tesoro', 'tres monedas', 'una poción', 'el escudo'],
-  explorer: ['camina hacia el norte', 'busca el tesoro', 'evita las trampas', 'se pierde en la oscuridad', 'encuentra la salida', 'vuelve a la entrada'],
-  characters: ['la princesa', 'el dragón', 'el robot', 'el mago', 'la reina', 'el caballero'],
-  social: ['saluda', 'ayuda', 'persigue', 'busca', 'encuentra'],
-  places: ['castillo', 'bosque', 'puerto', 'desierto', 'laboratorio'],
-  tasks: ['leer números', 'conducir', 'reconocer letras', 'ampliar imágenes', 'encontrar caminos'],
-  counts: ['diez', 'cien', 'mil', 'dos mil'],
-  react: ['frena', 'gira', 'reduce la velocidad'],
+  umbrella: ['está en la entrada', 'cuesta veinte euros', 'no cabe en el bolso', 'se queda en casa', 'es un regalo', 'combina con el abrigo {color2}'],
+  events: ['la reunión', 'la cena', 'la cita', 'el examen'],
+  days: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes'],
+  hours: ['nueve', 'diez', 'doce', 'cinco', 'ocho'],
+  customer: ['compra', 'pide', 'paga', 'devuelve', 'recoge', 'busca'],
+  item: ['una barra de pan', 'la factura', 'un café con leche', 'un billete de tren', 'el recibo', 'dos entradas'],
+  dishes: ['la tortilla', 'la sopa', 'el arroz', 'la tarta'],
+  recipe: ['lleva dos huevos', 'necesita media hora', 'está muy caliente', 'es para cuatro personas', 'no lleva azúcar', 'sale mejor con aceite'],
+  characters: ['la abuela', 'el cartero', 'la profesora', 'el vecino', 'la jefa', 'el médico'],
+  social: ['saluda', 'ayuda', 'espera', 'busca', 'encuentra'],
+  places: ['mercado', 'colegio', 'hospital', 'hotel', 'taller'],
+  tasks: ['cocinar', 'conducir', 'nadar', 'hablar inglés', 'hacer pan'],
+  counts: ['diez', 'veinte', 'treinta', 'cien'],
+  react: ['coge el paraguas', 'llega tarde', 'se queda en casa'],
 };
 const EN = {
   colors: ['red', 'blue', 'green', 'yellow', 'white', 'black'],
-  car: ['turns left', 'turns right', 'speeds up on the straight', 'brakes before the bend', 'crashes into the wall', 'reaches the finish line', 'leaves the track', 'overtakes the {color2} car'],
-  neuron: ['adds up its inputs', 'multiplies each input by its weight', 'fires if the sum is positive', 'adds the bias to the sum', 'sends its output to the next layer', 'keeps its weights while driving'],
-  player: ['finds', 'picks up', 'loses', 'keeps', 'buys', 'uses'],
-  item: ['a sword', 'the golden key', 'the treasure map', 'three coins', 'a potion', 'the shield'],
-  explorer: ['walks to the north', 'looks for the treasure', 'avoids the traps', 'gets lost in the dark', 'finds the exit', 'returns to the entrance'],
-  characters: ['the princess', 'the dragon', 'the robot', 'the wizard', 'the queen', 'the knight'],
-  social: ['greets', 'helps', 'chases', 'looks for', 'finds'],
-  places: ['castle', 'forest', 'harbour', 'desert', 'laboratory'],
-  tasks: ['read numbers', 'drive', 'recognise letters', 'upscale images', 'find paths'],
-  counts: ['ten', 'a hundred', 'a thousand', 'two thousand'],
-  react: ['brakes', 'turns', 'slows down'],
+  umbrella: ['is by the front door', 'costs twenty euros', 'does not fit in the bag', 'stays at home', 'is a present', 'goes with the {color2} coat'],
+  events: ['the meeting', 'the dinner', 'the appointment', 'the exam'],
+  days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+  hours: ['nine', 'ten', 'twelve', 'five', 'eight'],
+  customer: ['buys', 'orders', 'pays for', 'returns', 'collects', 'looks for'],
+  item: ['a loaf of bread', 'the invoice', 'a white coffee', 'a train ticket', 'the receipt', 'two tickets'],
+  dishes: ['the omelette', 'the soup', 'the rice', 'the cake'],
+  recipe: ['needs two eggs', 'takes half an hour', 'is very hot', 'serves four people', 'has no sugar', 'is better with oil'],
+  characters: ['the grandmother', 'the postman', 'the teacher', 'the neighbour', 'the boss', 'the doctor'],
+  social: ['greets', 'helps', 'meets', 'looks for', 'finds'],
+  places: ['market', 'school', 'hospital', 'hotel', 'workshop'],
+  tasks: ['cook', 'drive', 'swim', 'speak English', 'bake bread'],
+  counts: ['ten', 'twenty', 'thirty', 'a hundred'],
+  react: ['takes an umbrella', 'arrives late', 'stays at home'],
 };
 
 function sentence(language, rng) {
   const w = language === 'es' ? ES : EN, kind = Math.floor(rng() * 8);
-  const score = Math.floor(rng() ** 2 * 5000);
+  const price = 1 + Math.floor(rng() ** 2 * 900);
   const color = pick(rng, w.colors), other = pick(rng, w.colors.filter(c => c !== color));
   if (language === 'es') switch (kind) {
-    case 0: return `El coche ${color} ${pick(rng, w.car).replace('{color2}', other)}.`;
-    case 1: return `La neurona ${pick(rng, w.neuron)}.`;
-    case 2: return `El jugador ${pick(rng, w.player)} ${pick(rng, w.item)}.`;
-    case 3: return `El explorador ${pick(rng, w.explorer)}.`;
+    case 0: return `El paraguas ${color} ${pick(rng, w.umbrella).replace('{color2}', other)}.`;
+    case 1: return `${capital(pick(rng, w.events))} es el ${pick(rng, w.days)} a las ${pick(rng, w.hours)}.`;
+    case 2: return `El cliente ${pick(rng, w.customer)} ${pick(rng, w.item)}.`;
+    case 3: return `${capital(pick(rng, w.dishes))} ${pick(rng, w.recipe)}.`;
     case 4: { const a = pick(rng, w.characters), b = pick(rng, w.characters.filter(c => c !== a)); return `${capital(a)} ${pick(rng, w.social)} ${b.startsWith('el ') ? 'al ' + b.slice(3) : 'a ' + b} en el ${pick(rng, w.places)}.`; }
-    case 5: return `La red aprende a ${pick(rng, w.tasks)} con ${pick(rng, w.counts)} ejemplos.`;
-    case 6: return `El jugador tiene ${score} puntos.`;
-    default: return `Si el sensor ve una pared cerca, el coche ${pick(rng, w.react)}.`;
+    case 5: return `Ana aprende a ${pick(rng, w.tasks)} en ${pick(rng, w.counts)} días.`;
+    case 6: return `El pedido cuesta ${price} euros.`;
+    default: return `Si llueve por la tarde, ${pick(rng, w.characters)} ${pick(rng, w.react)}.`;
   }
   switch (kind) {
-    case 0: return `The ${color} car ${pick(rng, w.car).replace('{color2}', other)}.`;
-    case 1: return `The neuron ${pick(rng, w.neuron)}.`;
-    case 2: return `The player ${pick(rng, w.player)} ${pick(rng, w.item)}.`;
-    case 3: return `The explorer ${pick(rng, w.explorer)}.`;
+    case 0: return `The ${color} umbrella ${pick(rng, w.umbrella).replace('{color2}', other)}.`;
+    case 1: return `${capital(pick(rng, w.events))} is on ${pick(rng, w.days)} at ${pick(rng, w.hours)}.`;
+    case 2: return `The customer ${pick(rng, w.customer)} ${pick(rng, w.item)}.`;
+    case 3: return `${capital(pick(rng, w.dishes))} ${pick(rng, w.recipe)}.`;
     case 4: { const a = pick(rng, w.characters), b = pick(rng, w.characters.filter(c => c !== a)); return `${capital(a)} ${pick(rng, w.social)} ${b} in the ${pick(rng, w.places)}.`; }
-    case 5: return `The network learns to ${pick(rng, w.tasks)} with ${pick(rng, w.counts)} examples.`;
-    case 6: return `The player has ${score} points.`;
-    default: return `If the sensor sees a wall nearby, the car ${pick(rng, w.react)}.`;
+    case 5: return `Ana learns to ${pick(rng, w.tasks)} in ${pick(rng, w.counts)} days.`;
+    case 6: return `The order costs ${price} euros.`;
+    default: return `If it rains in the afternoon, ${pick(rng, w.characters)} ${pick(rng, w.react)}.`;
   }
 }
 

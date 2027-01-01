@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {NAND,OR,XOR,score,hard,accuracy,boundarySegment,dialValue,dialAngle,dialDragValue,dialKeyValue,XOR_PARAMETER_KEYS,XOR_CHALLENGE,XOR_SOLUTION,xorHiddenModels,manualXor} from '../course/math.js';
+import english from '../i18n/en.js';
+import {NAND,OR,XOR,score,hard,accuracy,boundarySegment,dialValue,dialAngle,dialDragValue,dialKeyValue,XOR_PARAMETER_KEYS,XOR_CHALLENGE,XOR_SOLUTION,xorHiddenModels,manualXor,clipSide,litAreas} from '../course/math.js';
 
 test('NAND uses two weighted inputs and one additive bias',()=>{
  const model={weights:[-1,-1],bias:1.5};
@@ -101,41 +102,64 @@ test('a single affine threshold cannot solve the XOR truth table',()=>{
  assert.equal(best,3);
  // XOR needs b<0, a1+a2+b<0, a1+b>=0 and a2+b>=0. The latter imply a1+a2+b>=-b>0.
 });
-test('diagrams and accessible dials expose shared NAND controls in both views and all nine XOR parameters',async()=>{
- const html=await readFile(new URL('../course/index.html',import.meta.url),'utf8');
- assert.ok(html.indexOf('id="biological-neuron"')<html.indexOf('id="mathematical-perceptron"'));
- assert.ok(html.indexOf('id="mathematical-perceptron"')<html.indexOf('id="interactive-title"'));
- assert.ok(html.indexOf('class="network-diagram-card"')<html.indexOf('id="network-controls-title"'));
- assert.equal([...html.matchAll(/class="rotary" role="slider"/g)].length,15);
- for(const id of ['weight-1','weight-2','bias','plot-weight-1','plot-weight-2','plot-bias',...XOR_PARAMETER_KEYS.map(key=>'xor-'+key)]){
-  assert.ok(html.includes('id="'+id+'-dial"'),id);
-  assert.ok(html.includes('id="'+id+'" type="number" min="-3" max="3" step="0.1"'),id);
-  assert.equal([...html.matchAll(new RegExp('data-for="'+id+'"','g'))].length,2,id);
+test('the areas in the drawings match the answer of the neurons at every point',()=>{
+ const inside=([x,y],area)=>area.reduce((odd,[ax,ay],i)=>{const [bx,by]=area[(i+1)%area.length];return (ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax?!odd:odd;},false);
+ const cases=[[-1,-1,1.5],[1,1,-.5],[1,-1,-.5],[0,0,1],[0,0,-1],[2,0,-1],[1,1,3]].map(([a,b,bias])=>{const model={weights:[a,b],bias};return [[model],([on])=>on,x=>hard(score(model,x))];});
+ for(const p of [XOR_CHALLENGE,XOR_SOLUTION,{...XOR_SOLUTION,h1w1:-2.3,bo:.4}])cases.push([xorHiddenModels(p),a=>hard(score({weights:[p.v1,p.v2],bias:p.bo},a)),x=>manualXor(p,x).output]);
+ for(const [models,output,classify] of cases){
+  const areas=litAreas(models,output);
+  for(let x=-.17;x<1.2;x+=.093)for(let y=-.16;y<1.2;y+=.087)assert.equal(areas.some(area=>inside([x,y],area)),!!classify([x,y]),JSON.stringify([models,x,y]));
  }
- for(const key of XOR_PARAMETER_KEYS)assert.equal([...html.matchAll(new RegExp('data-xor-ref="'+key+'"','g'))].length,2,key);
+ assert.deepEqual(clipSide([[0,0],[1,0],[1,1],[0,1]],{weights:[0,0],bias:-1},1),[]);
+});
+test('every parameter has one accessible dial: three for NAND and OR, three for XOR and nine for the network',async()=>{
+ const html=await readFile(new URL('../course/index.html',import.meta.url),'utf8'),js=await readFile(new URL('../course/lesson.js',import.meta.url),'utf8');
+ assert.ok(html.indexOf('id="biological-neuron"')<html.indexOf('id="artificial-neuron"'));
+ assert.ok(html.indexOf('id="artificial-neuron"')<html.indexOf('id="machine"'));
+ assert.ok(html.indexOf('id="network"')<html.indexOf('id="nine-dials"'));
+ assert.deepEqual([...html.matchAll(/class="knob-box[^"]*" data-dial="([^"]+)"/g)].map(m=>m[1]),['weight-1','weight-2','bias','one-weight-1','one-weight-2','one-bias',...XOR_PARAMETER_KEYS.map(key=>'xor-'+key)]);
+ assert.match(js,/class="knob" role="slider" tabindex="0" aria-labelledby=.*aria-valuemin="-3" aria-valuemax="3"/);
+ assert.match(js,/type="text" autocomplete="off" maxlength="6"/);
+ assert.doesNotMatch(js,/value = [^;]*toFixed/);
+ assert.equal([...js.matchAll(/<button type="button" data-step="-?1">/g)].length,2);
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);assert.equal(new Set(ids).size,ids.length);
 });
-test('chapter one separates the introduction and four manual exercises before digit training',async()=>{
+test('chapter one goes from one neuron to a network by hand, before digit training',async()=>{
  const html=await readFile(new URL('../course/index.html',import.meta.url),'utf8'),js=await readFile(new URL('../course/lesson.js',import.meta.url),'utf8');
- assert.equal([...html.matchAll(/class="(?:intro )?lesson" aria-labelledby/g)].length,5);
- assert.doesNotMatch(html,/training-canvas|learning-rate|train-one|train-run|lesson-tab-5|Aprender del error/);
+ const scenes=['introduccion','decidir','una-recta','combinar'].map(id=>html.indexOf('<section id="'+id+'" class="scene"'));
+ assert.ok(scenes.every((at,i)=>at>(scenes[i-1]??0)),String(scenes));
+ assert.doesNotMatch(html,/training-canvas|learning-rate|train-one|train-run|Aprender del error/);
  assert.doesNotMatch(js,/trainStep|gradient|setInterval|initialLearner|#aprender/);
- assert.ok(html.includes('El entrenamiento empieza con los números.'));
+ // Old links still open their scene, and #or opens the OR rule.
+ for(const hash of ['#introduccion','#decidir','#or','#una-recta','#combinar','#nand'])assert.ok(js.includes("'"+hash+"'"),hash);
+ assert.ok(html.includes('una red ajusta sus propias ruedas con ejemplos'));
  assert.ok(html.includes('href="../digits/"'));
+ for(const idea of ['Una neurona artificial suma y decide.','Los parámetros son sus ruedas.','Juntas llegan más lejos.'])assert.ok(html.includes(idea),idea);
  const landing=await readFile(new URL('../shell/index.html',import.meta.url),'utf8');assert.doesNotMatch(landing,/Mira bajar el error|Aprendizaje visible/);
 });
-
-test('gate introductions precede their controls and explain the correct NAND, OR and XOR targets',async()=>{
+test('the prepared lines for XOR each get three cases right, and formulas stay folded',async()=>{
+ const js=await readFile(new URL('../course/lesson.js',import.meta.url),'utf8'),html=await readFile(new URL('../course/index.html',import.meta.url),'utf8');
+ const tries=JSON.parse(js.match(/const TRIES = (\[\[.*\]\]);/)[1].replace(/(^|[^\d])\.(\d)/g,'$10.$2'));
+ assert.equal(tries.length,4);
+ const missed=tries.map(([a,b,bias])=>{const wrong=XOR.filter(s=>hard(score({weights:[a,b],bias},s.x))!==s.y);assert.equal(wrong.length,1);return String(wrong[0].x);});
+ assert.equal(new Set(missed).size,4);
+ const open=html.replace(/<details[\s\S]*?<\/details>/g,'');
+ for(const id of ['boundary-equation','point-equation','calculation-h1','rules-table']){assert.ok(html.includes('id="'+id+'"'),id);assert.ok(!open.includes('id="'+id+'"'),id);}
+});
+test('the folded table gives the correct NAND, OR and XOR targets',async()=>{
  const html=await readFile(new URL('../course/index.html',import.meta.url),'utf8');
- const tableRows=id=>{
-  const body=html.match(new RegExp('<table id="'+id+'"[^>]*>[\\s\\S]*?<tbody>([\\s\\S]*?)</tbody>'))?.[1];
-  assert.ok(body,id);
-  return [...body.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(row=>[...row[1].matchAll(/<td[^>]*>(\d)<\/td>/g)].map(cell=>Number(cell[1])));
- };
- assert.deepEqual(tableRows('nand-goal-table'),NAND.map(({x,y})=>[...x,y]));
- assert.deepEqual(tableRows('or-goal-table'),OR.map(({x,y})=>[...x,y]));
- assert.deepEqual(tableRows('xor-goal-table'),XOR.map(({x,y})=>[...x,x.some(Boolean)?1:0,y]));
- assert.ok(html.indexOf('id="nand-intro-title"')<html.indexOf('class="perceptron-card"'));
- assert.ok(html.indexOf('id="xor-intro-title"')<html.indexOf('class="network-diagram-card"'));
- assert.ok(html.includes('Piensa en 0 como «no» y en 1 como «sí».'));
+ const body=html.match(/<table id="rules-table"[^>]*>[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/)[1];
+ const rows=[...body.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(row=>[...row[1].matchAll(/<td[^>]*>(\d)<\/td>/g)].map(cell=>Number(cell[1])));
+ assert.deepEqual(rows,NAND.map(({x,y},i)=>[...x,y,OR[i].y,XOR[i].y]));
+ assert.ok(html.includes('1 es encendido y 0 es apagado.'));
+});
+test('every text of the chapter 1 page has an English translation, and its script carries its own',async()=>{
+ const html=(await readFile(new URL('../course/index.html',import.meta.url),'utf8')).replace(/<script[\s\S]*?<\/script>/g,'');
+ const texts=[...html.matchAll(/>([^<]+)</g),...html.matchAll(/(?:aria-label|title)="([^"]+)"/g)].map(m=>m[1].trim()).filter(t=>/[a-záéíóúñ]/i.test(t));
+ const same=new Set(['A','B','NAND','OR','XOR']);
+ for(const text of texts)if(!same.has(text))assert.ok(Object.hasOwn(english,text),text);
+ const source=await readFile(new URL('../course/lesson.js',import.meta.url),'utf8'),pair=/say\(('[^']*'|`[^`]*`), ('[^']*'|`[^`]*`)\)/g;
+ assert.ok([...source.matchAll(pair)].length>60,'the script is bilingual');
+ const loose=[...source.replace(/^\s*\/\/.*$/gm,'').replace(pair,'').matchAll(/['`]([^'`\n]*)['`]/g)].map(m=>m[1]).filter(t=>/[áéíóúñ¿¡«]/i.test(t));
+ assert.deepEqual(loose,[]);
 });

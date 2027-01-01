@@ -17,20 +17,20 @@ maze:['index.html','styles.css','src/evolution.js','src/app.js'],
 cars:['index.html','favicon.svg','styles.css','map-editor.css','topology-editor.css','training.css',...['app','car-settings','car','controls','genetics','geometry','map-editor','map-store','map-ui','maps','neural-network','renderer','sensor','simulation','topology-editor','topology-store','topology','track-drawing','track','trained-models','training-chart','training-engine','training-score','training-ui','training-worker'].map(n=>'src/'+n+'.js')],
 digits:['index.html','favicon.svg','styles.css',...['app','data','editors','experiment','inspector','network-viewer','math','model','view','worker'].map(n=>'src/'+n+'.js'),'data/manifest.json','data/train.bin','data/validation.bin','data/test.bin','data/PROVENANCE.md'],
 perceptrons:['index.html','course.css','lesson.js','math.js'],
-tokens:['index.html','styles.css',...['app','bpe','corpus','ui'].map(n=>'src/'+n+'.js')],
-predictor:['index.html',...['app','embedding-map','model','worker'].map(n=>'src/'+n+'.js')],
-attention:['index.html',...['app','transformer','worker'].map(n=>'src/'+n+'.js')],
-assistant:['index.html',...['app','training','world','worker'].map(n=>'src/'+n+'.js')],
-reasoning:['index.html','src/app.js'],
-tools:['index.html','src/app.js'],
-cache:['index.html',...['app','cost'].map(n=>'src/'+n+'.js')],
-harness:['index.html','src/app.js'],
-skills:['index.html','src/app.js'],
-memory:['index.html','src/app.js'],
-subagents:['index.html','src/app.js'],
-effort:['index.html','src/app.js','src/data.js'],
-control:['index.html','src/app.js'],
-practice:['index.html','src/app.js']
+tokens:['index.html','styles.css','paper.css','scenes.css',...['app','bpe','corpus','paper','ui'].map(n=>'src/'+n+'.js')],
+predictor:['index.html','styles.css',...['app','embedding-map','model','worker'].map(n=>'src/'+n+'.js')],
+attention:['index.html','styles.css',...['app','transformer','worker'].map(n=>'src/'+n+'.js')],
+assistant:['index.html','styles.css',...['app','training','world','worker'].map(n=>'src/'+n+'.js')],
+reasoning:['index.html','styles.css','src/app.js'],
+tools:['index.html','styles.css','src/app.js'],
+cache:['index.html','styles.css',...['app','cost'].map(n=>'src/'+n+'.js')],
+harness:['index.html','styles.css','src/app.js'],
+skills:['index.html','styles.css','src/app.js'],
+memory:['index.html','styles.css','src/app.js'],
+subagents:['index.html','styles.css','src/app.js'],
+effort:['index.html','styles.css','src/app.js','src/data.js'],
+control:['index.html','styles.css','src/app.js'],
+practice:['index.html','styles.css','src/app.js']
 };
 const chapters=[{app:'perceptrons',title:'Perceptrones'},{app:'digits',title:'Aprender a leer'},{app:'autoencoder',title:'Autoencoder'},{app:'superresolution',title:'Superresolución'},{app:'maze',title:'Algoritmos genéticos'},{app:'cars',title:'Coches'},{app:'tokens',title:'Tokens'},{app:'predictor',title:'Siguiente token'},{app:'attention',title:'Atención'},{app:'assistant',title:'Del modelo al asistente'},{app:'reasoning',title:'Pensar antes de responder'},{app:'tools',title:'Herramientas y agentes'},{app:'cache',title:'Caché y coste'},{app:'harness',title:'El arnés'},{app:'skills',title:'Skills y MCP'},{app:'memory',title:'La memoria'},{app:'subagents',title:'Los sub-agentes'},{app:'effort',title:'El esfuerzo'},{app:'control',title:'Confiar y controlar'},{app:'practice',title:'Trabajar con un agente'}];
 const digest=b=>createHash('sha256').update(b).digest('hex'),captured=[];
@@ -66,6 +66,7 @@ for(const item of captured){
  let output=item.buffer;
  if(item.file.endsWith('.js'))output=Buffer.from(output.toString('utf8').replace(/(['"])(\.\.\/(?:\.\.\/)?i18n\/i18n\.js)\1/g,(_,quote,path)=>quote+path+'?v='+languageVersion+quote));
  if(versions[item.app]&&item.file.endsWith('.js'))output=Buffer.from(output.toString('utf8').replace(/(['"])(\.\/[a-z-]+\.js|\.\.\/\.\.\/(?:tokens|predictor|attention|assistant)\/src\/[a-z-]+\.js)\1/g,(_,quote,path)=>quote+path+'?v='+versions[item.app]+quote));
+ if(!versions[item.app]&&item.file.endsWith('.js'))output=Buffer.from(output.toString('utf8').replace(/(['"])(\.\.\/(?:\.\.\/)?tokens\/src\/[a-z-]+\.js)\1/g,(_,quote,path)=>quote+path+'?v='+textVersion+quote));
  if(item.app==='perceptrons'&&item.file==='lesson.js')output=Buffer.from(output.toString('utf8').replace("'./math.js'","'./math.js?v="+courseVersion+"'"));
  if(item.file==='index.html'){
    let html=output.toString('utf8');if(!html.includes('</head>')||!/<body(?:\s[^>]*)?>/.test(html)||!html.includes('</body>'))throw Error('Unexpected HTML document.');
@@ -73,7 +74,8 @@ for(const item of captured){
    html=html.replace('</head>',languageAssets('../')+'<link rel="stylesheet" href="../hub-nav.css?v='+navVersion+'">\n'+darkAssets('../')+'</head>').replace(/<body(?:\s[^>]*)?>/,tag=>tag+'\n'+nav.top).replace('</body>',nav.bottom+'\n</body>');
    if(item.app==='cars')html=html.replace(/Laboratorio 01/i,'Capítulo 06').replace('LABORATORIO <b>01</b>','CAPÍTULO <b>06</b>');
    if(item.app==='digits')html=html.replace(/Laboratorio 02/i,'Capítulo 02').replace('LABORATORIO <b>02</b>','CAPÍTULO <b>02</b>');
-   if(versions[item.app])html=html.replace('href="./styles.css"','href="./styles.css?v='+versions[item.app]+'"').replace('href="../tokens/styles.css"','href="../tokens/styles.css?v='+versions[item.app]+'"').replace('src="./src/app.js"','src="./src/app.js?v='+versions[item.app]+'"');
+   html=html.replace('href="../tokens/paper.css"','href="../tokens/paper.css?v='+textVersion+'"');
+   if(versions[item.app])html=html.replace('href="./styles.css"','href="./styles.css?v='+versions[item.app]+'"').replace('href="../tokens/styles.css"','href="../tokens/styles.css?v='+versions[item.app]+'"').replace('href="./scenes.css"','href="./scenes.css?v='+versions[item.app]+'"').replace('href="./paper.css"','href="./paper.css?v='+versions[item.app]+'"').replace('src="./src/app.js"','src="./src/app.js?v='+versions[item.app]+'"');
    if(item.app==='perceptrons')html=html.replace('href="./course.css"','href="./course.css?v='+courseVersion+'"').replace('src="./lesson.js"','src="./lesson.js?v='+courseVersion+'"');
    output=Buffer.from(html);
  }

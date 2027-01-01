@@ -1,0 +1,73 @@
+/* Chapter 19: a note and a lock, three doors, a program that checks, an order that travels and a file that leaves. */
+#nota .scene-controls{margin-top:0}.task-line{margin:0;font-size:16px;font-weight:600;color:var(--desk-title)}
+.slip{position:absolute;z-index:2;padding:6px 12px;border-radius:5px;background:var(--desk-note);color:var(--desk-ink);font-size:14px;font-weight:600;box-shadow:2px 4px 8px var(--desk-shadow)}
+.slip.stopped,.slip.order{background:var(--desk-red);color:#fff}
+.padlock{display:block;width:44px;filter:drop-shadow(2px 3px 3px var(--desk-shadow))}
+.paper-page .scene>.scene-status{min-height:1.5em;margin-top:18px}
+/* 1 · note or lock */
+.price-desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:30px;padding:24px 30px 24px}
+.price-sheet{position:relative;padding:12px 18px 12px;border-radius:4px;background:var(--desk-sheet);color:var(--desk-ink);box-shadow:2px 5px 9px var(--desk-shadow)}
+.price-sheet>strong{display:block;margin-bottom:8px;font:600 19px/1.3 var(--desk-serif)}
+.price-sheet.offers{padding-right:210px;outline:3px solid transparent}.price-sheet.locked{outline-color:#e0a92e}.price-sheet.wrong{outline:3px dashed var(--desk-red)}
+.price-rows{display:grid;gap:3px 26px}.offers .price-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+.price-row{display:flex;align-items:baseline;gap:8px;min-height:29px;border-bottom:1px solid #ded7c6;font-size:15px}
+.price-row i{margin-right:auto;font-style:normal}.price-row s{font-size:13px;color:var(--desk-soft)}.price-row b{white-space:nowrap}
+.price-row.changed b{color:#2f6a43}.wrong .price-row.changed b{color:var(--desk-red)}
+.price-sheet .slip{right:16px;top:-13px}.offers .slip{right:26px}
+.guard{position:absolute;right:20px;top:34px;width:168px}.guard.paper-note{padding:14px;font:600 16px/1.35 var(--desk-serif);transform:rotate(2deg)}
+.guard.lock{display:grid;justify-items:center;gap:6px;font-size:15px;font-weight:600}.guard .padlock{width:62px}
+.rule-score{margin:12px 0 0;font-weight:600;color:var(--desk-title)}
+.paper-more .assign-task{font-size:15px}.paper-more .assign-feedback{font-size:14px}.paper-more .assign-buttons{margin:0}
+/* 2 · three doors */
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.door{display:grid;grid-template-columns:auto 1fr;align-content:start;column-gap:12px;min-height:246px;padding:20px;border-radius:26px 26px 10px 10px;background:var(--desk-green);color:var(--desk-on);box-shadow:0 10px 22px var(--desk-shadow);outline:4px solid transparent}
+.door.ask{background:#d9ac52;color:#1f2723}.door.deny{background:#a65343;color:#fff}.door.active{outline-color:var(--desk-sheet)}
+.door-mark{grid-row:span 2;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--desk-sheet);color:var(--desk-ink);font-size:25px;font-weight:700}
+.door>strong{font:600 22px/1.2 var(--desk-serif)}.door>small{font-size:15px}
+.door-slips{grid-column:1/-1;display:grid;gap:10px;margin-top:18px}
+.door-slip{padding:12px 14px;border-radius:4px;background:var(--desk-sheet);color:var(--desk-ink);font-size:16px;box-shadow:2px 4px 8px var(--desk-shadow)}.door-slip b{display:block;margin-top:3px;font-size:14px}
+#perm-seat{position:relative}#perm-seat .paper-person{position:absolute;left:calc(50% - 46px);bottom:0}
+/* 3 · the check */
+.check-desks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+.check-desks .seat{padding:0 20px}.check-desks .paper-robot{width:100px}.machine{display:block;flex:none;width:104px;margin-bottom:-12px;filter:drop-shadow(3px 5px 4px var(--desk-shadow))}
+.check-desks .paper-desk{display:grid;place-items:center;height:200px;padding:28px}
+.check-card{width:min(330px,100%);padding:22px}.check-card p{font:600 20px/1.3 var(--desk-serif)}.check-message{width:min(330px,100%)}.check-message p{font-size:18px}
+.stamp{position:absolute;right:-10px;top:-18px;padding:6px 14px;border-radius:6px;color:#fff;font-size:16px;font-weight:700;transform:rotate(3deg)}.stamp.bad{background:var(--desk-red)}.stamp.good{background:#3d6e48}
+.desk-hint{margin:0;text-align:center;font-size:16px;color:var(--desk-on)}
+/* 4 · the hidden order */
+#seguridad .paper-choices{margin:0}
+.attack-path{display:grid;grid-template-columns:minmax(0,1.75fr) 52px minmax(0,1fr) 52px minmax(0,1fr) 52px minmax(0,1fr);align-items:stretch;gap:6px;padding:36px 28px 30px}
+.attack-stop{position:relative;display:grid;align-content:space-between;justify-items:center;gap:10px;min-height:166px;padding:16px 12px;border-radius:6px;background:var(--desk-sheet);color:var(--desk-ink);text-align:center;box-shadow:2px 5px 9px var(--desk-shadow);outline:4px solid transparent}
+.attack-stop strong{font-size:15px;line-height:1.3}.attack-stop.reached{outline-color:#e0a92e}.attack-stop.leaked{outline-color:var(--desk-red)}
+.stop-icon{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#e7dfcc;font-size:32px;line-height:1}
+.email{margin:0;font-size:15px;line-height:1.45;text-align:left;overflow-wrap:anywhere}.email mark{background:#f6cfc4;color:#7c2415;font-weight:600}
+.gate{display:grid;place-items:center;font-size:26px;font-weight:700;color:var(--desk-on)}.gate.closed{border-radius:8px;background:repeating-linear-gradient(0deg,#a86647 0 18px,#8d5139 18px 21px)}.gate.hit{outline:4px solid var(--desk-sheet)}
+.slip.order{left:50%;top:-22px;translate:-50% 0;width:max-content;max-width:118%;line-height:1.25}
+/* 5 · the trip */
+#privacidad .paper-choices{margin:0}
+.trip-desks{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:46px;margin-top:18px}
+.home-box,.cloud-box{padding:16px 20px 22px;border:3px solid var(--desk-line);border-radius:22px}.cloud-box{border-style:dashed}
+.place-name{display:grid;margin:0 0 20px;line-height:1.4}.place-name strong{font:600 20px/1.3 var(--desk-serif);color:var(--desk-title)}.place-name span{font-size:15px;color:var(--desk-text)}
+.home-places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.trip-drawer,.trip-desk{position:relative;display:grid;place-items:center;height:220px;padding:26px 18px 18px}.trip-drawer{border-radius:12px;background:#a98360;box-shadow:inset 0 0 0 8px #8d6a4b,0 10px 20px var(--desk-shadow)}
+.place-tag{position:absolute;left:50%;top:-13px;z-index:1;padding:3px 13px;border-radius:10px;background:var(--desk-sheet);color:var(--desk-ink);font-size:14px;font-weight:600;white-space:nowrap;transform:translateX(-50%);box-shadow:1px 2px 4px var(--desk-shadow)}
+.order-sheet{width:min(270px,100%);padding:12px 14px;border-radius:4px;background:var(--desk-sheet);color:var(--desk-ink);box-shadow:2px 5px 9px var(--desk-shadow)}.order-sheet.lean{width:150px}
+.order-sheet strong{display:block;margin-bottom:6px;font:600 16px/1.3 var(--desk-serif)}.order-sheet>span{display:flex;flex-wrap:wrap;gap:2px 8px;padding:4px 0;border-top:1px solid #ded7c6;font-size:14px}
+.order-sheet i{font-style:normal}.order-sheet b{margin-left:auto}.exposed .private{padding:0 4px;border-radius:3px;background:#f6cfc4;color:#7c2415;font-weight:600}
+.trip-answer{position:absolute;right:-12px;bottom:-14px;z-index:2;font:600 24px/1 var(--desk-serif)}
+/* Folded details */
+.kept{width:100%;border-collapse:collapse;margin:0 0 14px}.paper-page .kept :is(th,td){padding:8px;border-bottom:1px solid var(--desk-line);text-align:left;font-size:15px;background:none;color:inherit}.paper-page .kept th{width:30%;color:var(--desk-title)}
+.settings-file{overflow-x:auto;margin:10px 0;padding:14px 16px;border-radius:4px;background:var(--desk-sheet);color:var(--desk-ink);font:14px/1.5 Consolas,monospace;box-shadow:2px 4px 8px var(--desk-shadow)}
+.paper-more .mode-row{font-size:15px}.paper-more .mode-state{font-size:14px}
+/* Prices change once the slip has arrived. */
+@media(prefers-reduced-motion:no-preference){.price-row.changed :is(s,b){animation:price-in .3s .7s backwards}.stamp{animation:price-in .25s .7s backwards}@keyframes price-in{from{opacity:0}}}
+@media(max-width:800px){
+ .price-desk{grid-template-columns:1fr;gap:20px;padding:24px 18px}.price-sheet{padding:10px 14px 12px}.price-sheet.offers{padding-right:14px;padding-bottom:12px}.price-row{font-size:14px;gap:5px}.offers .price-rows{gap:2px 16px}
+ .guard{position:static;width:auto;margin-top:12px}.guard.paper-note{padding:9px 12px;font-size:15px;transform:none}.guard.lock{display:flex;align-items:center}.guard .padlock{width:34px}
+ .doors{gap:8px}.door{grid-template-columns:1fr;justify-items:center;min-height:228px;padding:12px 7px;border-radius:18px 18px 8px 8px;text-align:center}.door-mark{grid-row:auto;width:38px;height:38px;font-size:20px}.door>strong{font-size:16px}.door>small{min-height:3.6em;font-size:13px;line-height:1.2}.door-slips{width:100%;margin-top:8px}.door-slip{padding:8px 5px;font-size:14px}
+ .price-sheet .slip{top:-19px;padding:4px 9px;font-size:13px}#perm-seat .paper-person{display:none}
+ .check-desks{grid-template-columns:1fr;gap:8px}.check-desks .seat{padding:0 10px}.check-desks .paper-robot,.machine{width:76px}.check-desks .paper-desk{height:138px;padding:20px}.check-card{padding:16px}
+ .attack-path{grid-template-columns:1fr;gap:6px;padding:20px}.attack-stop{min-height:0;grid-template-columns:auto 1fr;align-items:center;justify-items:start;padding:12px;text-align:left}.attack-stop:first-child{grid-template-columns:1fr}.stop-icon{width:38px;height:38px;font-size:21px}.gate{min-height:26px;font-size:20px;rotate:none}.gate:not(.closed){transform:rotate(90deg)}.gate .padlock{width:24px}.gate.closed{background:repeating-linear-gradient(90deg,#a86647 0 34px,#8d5139 34px 37px)}
+ .slip.order{left:auto;right:8px;top:-10px;translate:none;max-width:80%;font-size:13px;padding:4px 9px}
+ .trip-desks{grid-template-columns:1fr;gap:16px}.home-box,.cloud-box{padding:14px 12px 18px}.home-places{gap:12px}.trip-drawer,.trip-desk{height:206px;padding:20px 8px 10px}.home-places .order-sheet{padding:9px}.order-sheet strong{font-size:14px}.order-sheet>span{font-size:13px}.home-places .order-sheet:not(.lean) .private+.private{order:3;width:100%}.home-places .order-sheet:not(.lean)>span{padding:2px 0;gap:0 6px}.order-sheet.lean{width:min(150px,100%)}.cloud-box .trip-desk{height:170px}.trip-answer{right:-4px;padding:10px 12px;font-size:20px}
+}

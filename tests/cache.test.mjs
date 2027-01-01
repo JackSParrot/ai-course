@@ -37,27 +37,45 @@ test('the chapter 13 page shows instead of measuring, and labels its examples as
   // No live measurement and no chapter 09 network.
   assert.doesNotMatch(html, /Medir|id="measure/);
   assert.doesNotMatch(app + cost, /attention\/src|transformer|performance\.now/);
-  // The prompt caching explainer is a Stepper with four stages.
-  assert.match(html, /id="prompt-explainer" class="explainer"/);
-  assert.equal([...html.matchAll(/<li data-stage="\d">/g)].length, 4);
-  assert.match(app, /new Stepper\(\$\('prompt-explainer'\)/);
-  // Every interactive with invented values says so.
-  assert.ok([...html.matchAll(/Ilustración/g)].length >= 4);
+  // Every scene with invented values says so.
+  for (const id of ['lo-que-ya-calculaste', 'leer-y-escribir', 'cache-de-prompts', 'factura']) {
+    const scene = html.match(new RegExp(`<section id="${id}"[\\s\\S]*?</section>`))[0];
+    assert.match(scene, /Ilustración/, id);
+  }
   assert.match(html, /cifras hipotéticas/);
-  for (const idea of ['Lo ya calculado no se repite.', 'Un principio idéntico sale barato.', 'Un agente vive de la caché.']) assert.ok(html.includes(idea), idea);
+  for (const idea of ['Lo ya calculado no se repite.', 'Lo estable, primero.', 'Un agente vive de la caché.']) assert.ok(html.includes(idea), idea);
 });
 
-test('every text of the chapter 13 page and its scripts has an English translation', async () => {
+test('the scenes take their amounts from cost.js', async () => {
+  const app = await read('cache/src/app.js');
+  // Nine words: 45 jobs without the cache and 9 with it.
+  const sentence = app.match(/const words = \(\) => say\('([^']+)', '([^']+)'\)/).slice(1).map(text => text.split(' ').length);
+  assert.deepEqual(sentence, [9, 9]);
+  assert.equal(Number(app.match(/const COUNT = (\d+)/)[1]), 9);
+  assert.equal(positionsWithout(9), 45); assert.equal(positionsWith(9), 9);
+  // The time last keeps almost everything; the time first keeps nothing.
+  const clock = { name: 'Hora', tokens: 20 }, last = BLOCKS.length - 1;
+  assert.match(app, /const CLOCK = \{ name: 'Hora', tokens: 20 \}/);
+  assert.equal(promptCost([clock, ...BLOCKS], 0).read, 0);
+  assert.equal(promptCost([...BLOCKS.slice(0, last), clock, BLOCKS[last]], last).read, 54000);
+  // The agent on the desk is the one the arithmetic above checks, and its largest request fits in 19 × 9 sheets.
+  assert.match(app, /const AGENT = \{ turns: 50, system: 20_000, perTurn: 3_000, output: 500 \}, PAPER = 1_000;/);
+  assert.match(app, /columns: 19, rows: 9/);
+  assert.ok((20_000 + 50 * 3_000) / 1_000 <= 19 * 9);
+});
+
+test('every text of the chapter 13 page has an English translation, and its script carries its own', async () => {
   const html = (await read('cache/index.html')).replace(/<script[\s\S]*?<\/script>/g, '');
   const texts = [...html.matchAll(/>([^<]+)</g), ...html.matchAll(/(?:aria-label|title)="([^"]+)"/g)].map(m => m[1].trim()).filter(t => /[a-záéíóúñ]/i.test(t));
-  const same = new Set(['neural /', 'labs', 'KV cache', 'prefill', 'decode', 'Prefill', 'Decode', 'K']);
+  const same = new Set(['neural /', 'labs', 'K']);
   for (const text of texts) if (!same.has(text)) assert.ok(Object.hasOwn(english, text), text);
-  // say('…', '…') carries its own English: leave both halves out.
-  const app = (await read('cache/src/app.js')).replace(/say\(('[^']*'|`[^`]*`), ('[^']*'|`[^`]*`)\)/g, '');
-  // Messages are the quoted strings with a space or a capital letter; code, paths and class names are left out.
-  const strings = [...app.matchAll(/'([^'\n]*)'/g)].map(m => m[1].trim())
-    .filter(t => /[a-záéíóúñ]{2}/i.test(t) && /\s|^[A-ZÁÉÍÓÚ¿]/.test(t) && !/[(){}[\]=/]|\$\{/.test(t) && !/^[a-z-]+( [a-z-]+)*$/.test(t) && !['El', 'KV cache'].includes(t));
-  assert.ok(strings.length > 15, String(strings.length));
-  for (const text of strings) assert.ok(Object.hasOwn(english, text), text);
-  for (const block of BLOCKS) assert.ok(Object.hasOwn(english, block.name), block.name);
+  // Every sentence in the script goes through say('…', '…') with its English beside it.
+  const source = await read('cache/src/app.js'), pair = /say\(('[^']*'|`(?:[^`$]|\$\{[^}]*\})*`), ('[^']*'|`(?:[^`$]|\$\{[^}]*\})*`)\)/g;
+  assert.ok([...source.matchAll(pair)].length > 70, 'the script is bilingual');
+  const loose = [...source.replace(pair, '').matchAll(/['`]([^'`\n]*)['`]/g)].map(m => m[1])
+    .filter(t => /[a-záéíóúñ]{3,}\s+[a-záéíóúñ]{2,}|[áéíóúñ¿¡«]/i.test(t) && !/\$\{|=>/.test(t) && !/^[a-z0-9 -]+$/.test(t));
+  assert.deepEqual(loose.filter(t => !BLOCKS.some(block => block.name === t)), []); // names double as keys
+  // The chart label goes through the shared drawing code, which translates it; sheet names have both languages.
+  assert.ok(Object.hasOwn(english, 'Vueltas →'));
+  for (const block of BLOCKS) assert.match(source, new RegExp(`'?${block.name}'?: \\(\\) => say\\(`), block.name);
 });

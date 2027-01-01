@@ -1,0 +1,99 @@
+/* Chapter 15: a menu on the desk and folders on the shelf, the house rules, the label, and the plug to accounting. */
+.scene>.scene-status{margin-top:18px;min-height:1.5em}
+#mesa .scene-controls,#reglas .scene-controls{margin-top:0}#mesa .desk-count{margin:0 0 0 auto}
+.arriving{animation:paper-arrive .45s backwards cubic-bezier(.2,.8,.3,1);animation-delay:var(--delay,0ms)}
+@keyframes paper-arrive{from{opacity:0;transform:translateY(-26px) rotate(-3deg)}}
+/* A cardboard folder: the back with its tab, a sheet inside and the front. */
+.folder{--folder:#e0a92e;position:relative;width:100%;height:74px}
+.folder::before{content:'';position:absolute;inset:0 0 6px;border-radius:7px;background:linear-gradient(rgba(60,44,20,.2) 0 0),var(--folder);clip-path:polygon(0 0,42% 0,50% 13px,100% 13px,100% 100%,0 100%)}
+.folder::after{content:'';position:absolute;inset:7px 9% 22px;border-radius:2px;background:#fffdf6;box-shadow:0 1px 2px rgba(45,38,25,.3)}
+.folder-front{position:absolute;inset:20px 0 0;z-index:1;display:grid;place-items:center;padding:4px 6px;border-radius:6px;background:var(--folder);color:#1f2723;box-shadow:1px 3px 5px var(--desk-shadow);font:600 15px/1.15 var(--desk-serif);text-align:center;transform-origin:bottom}
+.folder.open::after{display:none}
+.folder.open .folder-front{transform:perspective(260px) rotateX(-34deg);filter:saturate(.75)}
+/* 1 · shelf and desk */
+.library{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:end;margin-top:10px}
+.shelf{align-self:stretch;display:flex;flex-direction:column;padding:12px 16px 18px;border-radius:14px;background:#b08a5b;box-shadow:0 12px 26px var(--desk-shadow)}
+.shelf-name{margin:0 0 8px;font:600 17px/1.2 var(--desk-serif);color:#1f2723;text-align:center}
+.folders{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-content:space-around}
+.folders .folder{border-bottom:0}
+#desk-seat{min-height:92px}#desk-seat .paper-robot{width:100px}
+.menu-desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;height:236px;padding:22px 26px}
+.menu-desk.crowded{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:14px 20px}
+.menu-card,.handbook,.policy{border-radius:3px;background:var(--desk-sheet);color:var(--desk-ink);box-shadow:2px 5px 9px var(--desk-shadow)}
+.menu-card{align-self:center;padding:10px 14px 10px}
+.menu-card b,.label-card b,.try b{display:block;margin-bottom:3px;font-size:12px;letter-spacing:.4px;color:var(--desk-soft)}
+.menu-line{display:flex;align-items:baseline;gap:8px;margin:0;padding:2px 8px;border-left:7px solid var(--folder);border-radius:3px;font-size:14px;line-height:1.5}
+.menu-line+.menu-line{margin-top:2px}.menu-line strong{flex:none}.menu-line span{color:var(--desk-soft)}
+.menu-line.match{background:var(--desk-note);outline:3px solid #b1603f}.menu-line.match span{color:var(--desk-ink)}
+.desk-papers{display:grid;align-content:center;gap:14px;min-width:0}
+.handbook{padding:12px 16px;box-shadow:3px 3px 0 #e4dcc8,4px 4px 0 #8b8a7e,7px 7px 0 #e4dcc8,8px 8px 0 #8b8a7e,10px 12px 10px var(--desk-shadow);border-top:9px solid var(--folder);font-size:15px;line-height:1.4}
+.handbook strong{font:600 17px/1.3 var(--desk-serif)}.handbook p{margin:2px 0 0}
+.crowded .handbook{width:108%;height:112%;font-size:14px;transform:rotate(-2deg)}.crowded .handbook:nth-child(even){transform:rotate(2.4deg) translateY(5px)}
+/* 2 · the same job, twice */
+.rule-desks{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3.3fr);gap:30px}
+.rule-desks .seat{min-height:100px;padding:0 20px}.rule-desks .seat .paper-robot{width:92px}
+.rule-desks .seat .folder{flex:none;width:112px;margin:0 0 10px auto}
+.rule-desks .paper-desk{display:grid;align-items:start;min-height:284px;padding:24px}
+.rule-desks .blue{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:22px}
+.expense-note.paper-note .expense-row{position:relative;display:flex;justify-content:space-between;gap:10px;padding:4px 34px 4px 8px;border-radius:4px}
+.expense-row strong{text-align:right}.expense-row.fresh{background:#f7cf73}
+.expense-row .rule-badge{position:absolute;right:4px;top:4px}
+.expense-note .total{margin-top:6px;border-top:2px solid var(--desk-ink);border-radius:0;font-size:17px}
+.rule-badge{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#8d4327;color:#fff;font:600 13px/1 var(--desk-serif)}
+.policy{padding:13px 16px;border-top:9px solid #e0a92e}.policy>strong{font:600 18px/1.3 var(--desk-serif)}
+.policy p{display:flex;gap:9px;margin:5px 0 0;padding:4px 6px;border-radius:4px;font-size:15px;line-height:1.45}
+.policy p:not(.done) .rule-badge{background:#6b6a5e}.policy .now{background:#f7cf73}
+.desk-gap{margin:0;align-self:center;justify-self:center;padding:16px;text-align:center;font-size:16px;color:var(--desk-on)}
+/* 3 · the label and three tries */
+.label-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin:12px 0 24px}
+.label-card{flex:0 1 560px;min-height:119px;padding:12px 18px;border-left:12px solid var(--folder);border-radius:4px;background:var(--desk-sheet);color:var(--desk-ink);box-shadow:2px 5px 9px var(--desk-shadow)}
+.label-card strong{font:600 21px/1.3 var(--desk-serif)}.label-card p{margin:2px 0 0;font-size:16px;line-height:1.4}
+.label-tries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.try{display:grid;justify-items:center;align-content:start;gap:8px;min-height:226px;padding:18px 16px;border-radius:22px;background:var(--desk-green);color:var(--desk-on);box-shadow:0 8px 18px var(--desk-shadow);text-align:center}
+.try b{margin:0;color:inherit}.try .folder{width:min(150px,100%);height:88px}.try p{margin:0;font-size:16px;line-height:1.35}
+.try .try-result{padding:6px 12px;border-radius:4px;background:var(--desk-sheet);color:var(--desk-ink);font-weight:600;box-shadow:1px 3px 5px var(--desk-shadow)}
+.try.waiting{background:none;box-shadow:none;outline:2px dashed var(--desk-text);outline-offset:-2px;color:var(--desk-text)}
+.try.wrong .try-result{color:var(--desk-red);outline:2px dashed var(--desk-red)}
+/* 4 and 5 · the office */
+.office{display:grid;grid-template-columns:minmax(0,1.25fr) 190px minmax(0,1fr);margin-top:10px}
+.office .seat{min-height:112px;padding:0 16px}.office .seat .paper-robot{width:96px}.office .seat .paper-person{width:80px;margin-left:0}
+.office .seat .paper-speech{font-size:15px}.office .seat .folder{flex:none;width:92px;margin:0 0 10px auto}
+.office .paper-desk{display:flex;align-items:center;justify-content:center;gap:18px;height:196px;padding:22px}
+.office .job{flex:0 1 210px}
+.small-note.paper-note{flex:0 1 200px;background:var(--desk-sheet);text-align:center}
+.small-note strong{font:600 23px/1.3 var(--desk-serif)}.small-note.budget{background:var(--desk-note)}
+.small-note.wrong{outline:3px dashed var(--desk-red)}.small-note.wrong p{color:var(--desk-red);font-weight:600}
+.receipt{margin:0;padding:8px 12px;border:3px solid #35613d;border-radius:6px;background:var(--desk-sheet);color:#35613d;font-weight:700;font-size:14px;text-align:center;transform:rotate(-5deg)}
+.cable{position:relative;margin-top:112px;height:196px;display:grid;place-items:center}
+.cable::before{content:'';position:absolute;inset:calc(50% - 4px) 0 auto;height:8px;background:var(--desk-title)}
+.cable-tag{position:relative;padding:8px 14px;border-radius:9px;background:var(--desk-title);color:var(--desk-page);font-weight:700;font-size:15px;white-space:nowrap}
+.cable.unplugged::before{background:none;height:0;border-top:4px dashed var(--desk-text);opacity:.6}
+.cable.unplugged .cable-tag{background:var(--desk-page);color:var(--desk-text);border:2px dashed var(--desk-text)}
+.cable.stopped .cable-tag{display:none}
+.gate{position:absolute;left:8px;right:8px;bottom:0;z-index:2;display:grid;justify-items:center;padding:0 0 10px;border:4px solid #b1603f;border-radius:14px;background:var(--desk-page)}
+.gate:focus-visible{outline:3px solid #d98558;outline-offset:3px}
+.gate .paper-person{width:74px;margin-top:-50px}.gate>b{margin:4px 0;font-size:13px;letter-spacing:.4px;color:var(--desk-title)}.gate .small-note{width:92%;padding:9px 6px}.gate .small-note strong{font-size:20px}
+.gate-question{margin:8px 8px 0;font-weight:600;font-size:15px;line-height:1.3;text-align:center;color:var(--desk-title)}
+.paper-page .ask-toggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;color:var(--desk-title);cursor:pointer}.ask-toggle input{width:20px;height:20px;accent-color:#b1603f}
+/* Folded details */
+.skill-file{overflow-x:auto;margin:10px 0;padding:14px 16px;border-radius:4px;background:var(--desk-sheet);color:var(--desk-ink);font:14px/1.55 Consolas,monospace;white-space:pre-wrap;box-shadow:2px 4px 8px var(--desk-shadow)}
+.tree-line{display:flex;flex-wrap:wrap;gap:0 14px;white-space:pre}.skill-tree .tree-line small{font-size:13px;color:var(--desk-soft);white-space:normal}
+.paper-more ol{margin:0 0 12px;padding-left:22px}
+@media(max-width:800px){
+ #mesa .desk-count{margin:0;width:100%}
+ .library{grid-template-columns:1fr;gap:6px}
+ .shelf{padding:8px 10px 10px}.shelf-name{display:none}.folders{grid-template-columns:repeat(3,1fr);gap:8px}.folders .folder{height:50px}.folder-front{font-size:13px}.folders .folder-front{inset:15px 0 0}
+ #desk-seat{min-height:84px}#desk-seat .paper-robot{width:76px}
+ .menu-desk{grid-template-columns:1fr;gap:12px;height:auto;min-height:404px;align-content:start;padding:16px}
+ .menu-desk.crowded{grid-template-columns:1fr 1fr;align-content:stretch;padding:14px}.crowded .handbook{width:100%;height:104%}
+ .menu-card{align-self:start;padding:8px 10px}.desk-papers{gap:10px}.desk-papers :is(.paper-note,.handbook){padding:9px 13px;font-size:14px}
+ .rule-desks{grid-template-columns:1fr;gap:12px}.rule-desks .seat{min-height:84px;padding:0 10px}.rule-desks .seat .paper-robot{width:74px}.rule-desks .seat .folder{width:86px;height:62px}
+ .rule-desks .paper-desk{padding:16px;min-height:0}.rule-desks .blue{grid-template-columns:1fr;gap:14px;min-height:452px;align-content:start}
+ .label-row{margin:10px 0 18px}
+ .label-tries{gap:8px}.try{min-height:212px;padding:12px 6px;border-radius:16px}.try .folder{height:66px}.try p{font-size:14px}.try .try-result{padding:5px 6px}
+ .office{grid-template-columns:1fr}.office .seat{min-height:88px;padding:0 8px}.office .seat .paper-robot{width:74px}.office .seat .paper-person{width:58px}.office .seat .folder{width:74px;height:60px}
+ .office .paper-desk{height:158px;padding:14px;gap:10px}.office .paper-note{padding:9px 10px;font-size:14px}.small-note strong{font-size:19px}
+ .cable{margin:0;height:74px}.cable::before{inset:0 auto 0 calc(50% - 4px);width:8px;height:auto}.cable.unplugged::before{width:0;height:auto;border-top:0;border-left:4px dashed var(--desk-text)}
+ .cable.stopped{height:auto;padding:50px 0 12px}.gate{position:relative;left:auto;right:auto;width:240px}
+}
+@media(prefers-reduced-motion:reduce){.arriving{animation:none}}

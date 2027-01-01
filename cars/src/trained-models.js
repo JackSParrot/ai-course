@@ -83,3 +83,14 @@ export class TrainedModelStore {
     this.saved = next;
   }
 }
+
+// A champion ready for the first and fourth scenes, so the talk can start with a car that drives.
+// It is what the third scene finds with its fixed seed in generation 8, rounded to 4 decimals.
+export const SCENE_SEED = 2060;
+export const SCENE_CHAMPION = { generation: 8, network: { sizes: [6, 6, 4], activation: 'relu',
+  layers: [
+    { weights: [[-0.9593, -0.7454, 0.0009, 0.262, 0.9127, -0.8143], [0.4521, 0.9419, -0.8332, -0.4869, -0.9034, -0.5268], [-0.8804, 0.5338, -0.5702, 0.195, 0.6322, 0.861], [0.0706, 0.0691, 0.5181, -0.9974, -0.0786, 0.0805], [-0.835, 0.0179, 0.5317, 0.7348, -0.3925, 0.9903], [0.3264, -0.7711, -0.5108, -0.8446, -0.808, -0.0367]],
+      biases: [0.319, 0.3327, 0.1924, 0.0831, -0.003, -0.7169] },
+    { weights: [[-0.7788, 0.1947, -0.9347, 0.7461, 0.272, -0.4732], [-0.2314, 0.7482, 0.67, 0.1652, -0.0456, -1.0279], [-0.0881, -1.0118, -0.1355, -0.297, 0.4865, 0.0669], [0.1152, 0.6073, -0.8377, -0.6854, -0.4827, -0.4365]],
+      biases: [0.9956, 0.7258, -0.1328, -0.3673] },
+  ] } };

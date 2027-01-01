@@ -1,0 +1,83 @@
+/* Chapter 11: a shell game, a robot with a draft, two desks, a wrong note and a checker. */
+.swap-list{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}
+.swap-list li{padding:4px 11px;border:2px solid transparent;border-radius:8px;background:var(--desk-sheet);color:var(--desk-ink);font:600 16px/1.35 var(--desk-serif);white-space:nowrap;box-shadow:1px 2px 4px var(--desk-shadow)}
+.swap-list .done{position:relative;background:#dfd9c8;color:#5d5c51;box-shadow:none}.swap-list .done::after{content:'✓';position:absolute;right:-5px;top:-8px;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#4f8257;color:#fff;font:700 11px/1 sans-serif}
+.swap-list .now{border-color:#b1603f;background:var(--desk-note)}
+.scene>.scene-controls{margin-top:0}.scene>.scene-controls .desk-count{margin:0 0 0 auto}
+.scene>.scene-status{margin-top:18px;min-height:3em}
+/* 1 · the shell game: the ball travels inside its cup, so nothing gives it away. */
+#problema .swap-list{margin:16px 0 14px}
+.shell-table{height:clamp(214px,32vh,280px)}
+.paper-page .shell-table .slot{position:absolute;inset:14px auto 14px;width:26%;transform:translateX(-50%);display:grid;align-items:end;justify-items:center;padding:0 0 4px;border:3px solid transparent;border-radius:18px;background:none;color:#fff;font:600 22px/1.2 var(--desk-serif);opacity:1;cursor:default}
+.paper-page .shell-table .slot span{min-width:38px;padding:2px 10px;border-radius:12px;background:var(--desk-sheet);color:var(--desk-ink)}
+.paper-page .shell-table .slot:not(:disabled){border-color:rgba(255,253,246,.75);cursor:pointer}.paper-page .shell-table .slot:not(:disabled):hover{background:rgba(255,253,246,.2)}
+.paper-page .shell-table .slot.wrong{border:3px dashed #ffd0c2}.paper-page .shell-table .slot.right{border-color:var(--desk-note)}
+.shell-cup{position:absolute;bottom:54px;width:clamp(74px,11%,112px);margin-left:calc(clamp(74px,11%,112px)/-2);aspect-ratio:1/1.12;pointer-events:none}
+.shell-cup svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(3px 5px 4px var(--desk-shadow));transition:transform .4s}
+.shell-cup.up svg{transform:translateY(-58%)}
+.shell-ball{position:absolute;left:50%;bottom:1px;width:40%;aspect-ratio:1;margin-left:-20%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e98a72,#a83c2b 70%)}
+/* Small cups inside a note. */
+.mini-cups{display:flex;justify-content:center;gap:4px}
+.mini-cup{display:grid;place-items:center;width:17px;height:18px;background:#d3a184;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.mini-cup.ball::after{content:'';width:9px;height:9px;margin-top:4px;border-radius:50%;background:#7d2415;box-shadow:0 0 0 2px #fffdf6}
+/* 2 · one pass per note */
+.pass-desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:22px;min-height:224px;padding:26px}
+.pass-desk .paper-note{align-self:center;font-size:16px}.pass-desk .swap-list{display:grid;grid-template-columns:repeat(3,max-content);margin:10px 0}
+.draft{display:flex;align-items:center;gap:8px;min-width:0;padding:14px;border-radius:14px;background:rgba(255,253,246,.2)}
+.draft-hint{margin:auto;font-size:16px;color:var(--desk-on)}
+.step-note{display:grid;justify-items:center;align-content:start;gap:3px;min-width:88px;padding:8px 10px 10px;border:3px solid transparent;border-radius:4px;background:var(--desk-sheet);color:var(--desk-ink);box-shadow:2px 4px 8px var(--desk-shadow);font-size:13px;line-height:1.35}
+.step-note b,.swap-list li,.reward-note .path{font-variant-numeric:lining-nums}
+.step-note b{font:600 30px/1.1 var(--desk-serif)}
+.step-note.read{border-color:#b1603f;background:var(--desk-note)}
+.answer-slip{align-self:stretch;display:grid;align-content:center;gap:2px;padding:10px 18px;border-radius:4px;background:var(--desk-note);color:var(--desk-ink);box-shadow:2px 4px 8px var(--desk-shadow);font-size:14px}
+.answer-slip strong{font:600 21px/1.25 var(--desk-serif)}.answer-slip.bad strong{color:#8f3020}.answer-slip.good strong{color:#2f5c37}
+.pass-desk .answer-slip.alone{margin:auto;padding:20px 30px}
+@media(min-width:801px){.draft .step-note{flex:0 1 82px;min-width:0;padding:8px 3px 10px}.draft .answer-slip:not(.alone){flex:1 0 auto;padding:10px 14px}}
+/* 3 · the same games on two desks */
+.match-question{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:38px;margin:14px 0 0;font-size:16px;color:var(--desk-title)}
+.match-question .swap-list li{padding:2px 9px;font-size:15px}
+.match-desks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+.match-desks .seat{padding:0 20px;min-height:100px}.match-desks .seat .paper-robot{width:92px}
+.match-desks .paper-desk{height:clamp(150px,24vh,220px)}.match-desks .paper-sheet{width:max(11px,3.2%)}
+.match-desks .desk-count{margin-top:12px}
+/* 4 · touch a note to spoil it */
+.mistake-desk{margin-top:18px;padding:30px 26px}
+.mistake-notes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) minmax(120px,1.3fr);gap:12px}
+.paper-page .mistake-notes .step-note{min-width:0;min-height:112px;background:var(--desk-sheet);color:var(--desk-ink);border:3px solid transparent;font-size:13px;cursor:pointer}
+.paper-page .mistake-notes button.step-note:hover{transform:translateY(-3px)}
+.paper-page .mistake-notes .step-note.mine{border:3px solid var(--desk-red);background:var(--desk-note)}
+.paper-page .mistake-notes .step-note.off{border:3px dashed var(--desk-red)}
+.rewritten{animation:note-in .4s backwards}@keyframes note-in{from{opacity:0;transform:translateY(-26px) rotate(-5deg)}}
+/* 5 · six answers and a checker */
+.reward-seat .checker{display:flex;align-items:flex-end;gap:10px;margin-left:auto}.reward-seat .checker .paper-robot{width:84px;margin-bottom:-13px}.reward-seat .checker .seat-name span{display:block}
+.reward-desk{min-height:290px;padding:24px 26px}
+.reward-question{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:16px;padding:9px 14px;border-radius:4px;background:var(--desk-sheet);color:var(--desk-ink);box-shadow:2px 4px 8px var(--desk-shadow);font-size:15px}
+.reward-question .swap-list{gap:4px 6px}.reward-question .swap-list li{padding:1px 7px;font-size:15px;background:#efe8d9;box-shadow:none}.reward-question strong{margin-left:auto}
+.reward-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.reward-note{position:relative;min-height:88px;padding:10px 14px;border:3px solid transparent;border-radius:4px;background:var(--desk-sheet);color:var(--desk-ink);box-shadow:2px 4px 8px var(--desk-shadow);font-size:14px}
+.reward-note .path{display:flex;flex-wrap:wrap;gap:2px 7px;margin:0 0 3px;font:600 17px/1.4 var(--desk-serif)}.reward-note .path i{font-style:normal;color:#6b6a5e}
+.reward-note .path .off{padding:0 5px;border-radius:5px;background:#f3c9bd;color:#7d2415;text-decoration:underline wavy #a83c2b}
+.reward-note p{margin:0}.reward-note .mark{display:block;margin-top:2px;font-weight:700}
+.reward-note.right{border-color:#4f8257;background:var(--desk-note)}.reward-note.right .mark{color:#2f5c37}
+.reward-note.missed{background:#d9d3c3;color:#4a4a40;box-shadow:none}.reward-note.missed .mark{color:#7d2415}
+.reward-note.suspect{border:3px dashed var(--desk-red)}.reward-note.suspect .mark{color:#7d2415}
+/* Folded details */
+.own-result{display:grid;gap:10px;margin:6px 0 12px}.own-result .swap-list{gap:6px}.own-result p{margin:0}
+.paper-more .game-controls label,.paper-more .swap-selects label{font-size:14px;color:var(--desk-text)}.paper-more select{min-height:38px}
+.paper-more .compare-row{font-size:14px}.paper-more .paper-sum{padding:12px 16px;border-radius:4px;background:var(--desk-sheet);color:var(--desk-ink);width:max-content;max-width:100%}
+.cost-table{width:100%;max-width:560px;border-collapse:collapse;margin:0 0 12px}.paper-page .cost-table :is(th,td){padding:7px 8px;border-bottom:1px solid var(--desk-line);text-align:right;font-size:15px;background:none;color:inherit}.paper-page .cost-table :is(th,td):first-child{text-align:left;font-weight:400}
+/* Room for the figure above each bar, so that 92 and 99 differ. */
+.paper-page .round-col{padding-top:18px}.paper-page .round-bar{flex:none}.paper-page .round-col small{height:0;overflow:visible;transform:translateY(-14px)}
+.chart-title{margin:14px 0 0;font-weight:600}
+@media(max-width:800px){
+ .scene>.scene-controls .desk-count{margin:0;width:100%}
+ .swap-list li{padding:3px 8px;font-size:15px}
+ .shell-table{height:220px}.shell-cup{width:70px;margin-left:-35px}.paper-page .shell-table .slot{width:29%}
+ .pass-desk{grid-template-columns:1fr;gap:14px;padding:18px 16px}.pass-desk .swap-list{grid-template-columns:repeat(3,max-content)}
+ .draft{flex-wrap:wrap;min-height:150px;gap:8px;padding:10px;align-content:start}.draft .step-note{min-width:0;flex:0 0 calc(25% - 6px);padding:6px 2px 8px;font-size:12px}.step-note b{font-size:25px}.mini-cup{width:14px;height:15px}.mini-cups{gap:2px}
+ .match-desks{grid-template-columns:1fr;gap:12px}.match-desks .seat{min-height:78px;padding:0 10px}.match-desks .seat .paper-robot{width:70px}.match-desks .paper-desk{height:140px}
+ .mistake-desk{padding:18px 14px}.mistake-notes{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.paper-page .mistake-notes .step-note{min-height:100px;padding:6px 2px 8px;font-size:12px}.mistake-notes .answer-slip{padding:8px 6px;font-size:12px}.mistake-notes .answer-slip strong{font-size:16px}
+ .reward-seat{flex-wrap:wrap}.reward-seat .paper-speech{flex:1 1 0}.reward-seat .checker{order:3;width:100%;justify-content:flex-end;margin:0}.reward-seat .checker .paper-robot{width:58px;margin-bottom:-9px}
+ .reward-desk{padding:16px 14px}.reward-question strong{margin-left:0}.reward-notes{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.reward-note{padding:8px 9px;font-size:13px}.reward-note .path{gap:1px 4px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.rewritten{animation:none}.shell-cup svg{transition:none}}

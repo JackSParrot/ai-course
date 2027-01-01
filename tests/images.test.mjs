@@ -1,9 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {createNetwork,forward,decode,gradients,clearGradients,trainBatch,mse,snapshot,restore,inspectNeuron,inspect} from '../autoencoder/src/network.js';
+import {createNetwork,forward,decode,gradients,clearGradients,trainBatch,mse,snapshot,restore,inspectNeuron,inspect,random} from '../autoencoder/src/network.js';
 import {dataset,reduce,resize,image} from '../autoencoder/src/data.js';
-import {inspectionGrid,layout} from '../autoencoder/src/viewer.js';
+import {inspectionGrid,layout,viewerMarkup} from '../autoencoder/src/viewer.js';
+import {readFile} from 'node:fs/promises';
+import english from '../i18n/en.js';
+
+const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
 
 for(const task of ['autoencoder','superresolution']){
  test(task+': every visible activation and inspector contribution matches the real forward pass',()=>{
@@ -59,4 +63,59 @@ test('full viewer retains every activation and every filter cell keeps its 3 × 
   g.positions.forEach(p=>assert.ok(p.x>=0&&p.x<g.cols&&p.y>=0&&p.y<g.rows));
   if(count>1)for(let map=0;map<count/9;map++){const block=g.positions.slice(map*9,map*9+9);assert.equal(new Set(block.map(p=>p.x)).size,3);assert.equal(new Set(block.map(p=>p.y)).size,3);}
  }
+});
+
+test('every text of both pages and the shared explorer has an English translation, and the script carries its own',async()=>{
+ const pages=await Promise.all(['autoencoder','superresolution'].map(name=>read(name+'/index.html')));
+ for(const source of [...pages,viewerMarkup]){
+  // Blocks marked data-i18n-ignore are written by the script in both languages.
+  const html=source.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<p class="route"[^>]*>[\s\S]*?<\/p>/g,'');
+  const texts=[...html.matchAll(/>([^<]+)</g),...html.matchAll(/(?:aria-label|title)="([^"]+)"/g)].map(m=>m[1].trim()).filter(t=>/[a-záéíóúñ]/i.test(t));
+  assert.ok(texts.length>20);
+  for(const text of texts)assert.ok(Object.hasOwn(english,text),text);
+ }
+ const source=await read('autoencoder/src/app.js'),pair=/say\(('[^']*'|`[^`]*`), ('[^']*'|`[^`]*`)\)/g;
+ assert.ok([...source.matchAll(pair)].length>80,'the script is bilingual');
+ const loose=[...source.replace(pair,'').matchAll(/['`]([^'`\n]*)['`]/g)].map(m=>m[1]).filter(t=>/[a-záéíóúñ]{3,}\s+[a-záéíóúñ]{2,}|[áéíóúñ¿¡«]/i.test(t)&&!/\$\{|=>/.test(t)&&!/^[a-z0-9 -]+$/.test(t));
+ assert.deepEqual(loose,[]);
+});
+test('both pages keep the ideas, the real figures and the marks on what is illustrated',async()=>{
+ const [auto,sr]=await Promise.all(['autoencoder','superresolution'].map(name=>read(name+'/index.html')));
+ for(const idea of ['Una red puede resumir.','Nadie le escribió las reglas.','Resumir así tiene un precio.','373 parámetros','Ilustración: este filtro está elegido a mano'])assert.ok(auto.includes(idea),idea);
+ for(const idea of ['Ampliar no recupera lo perdido.','Compara siempre con algo sencillo.','Plausible no es cierto.','153 parámetros','Ilustración: las camisetas están dibujadas'])assert.ok(sr.includes(idea),idea);
+ const parameters=task=>createNetwork(task).layers.filter(l=>l.type==='conv').reduce((n,l)=>n+l.w.length+l.b.length,0);
+ assert.equal(parameters('autoencoder'),373);assert.equal(parameters('superresolution'),153);
+});
+test('stripes that alternate inside each 2 × 2 block shrink to exactly the same image as a plain surface',()=>{
+ const striped=Float32Array.from({length:4096},(_,i)=>Math.floor(i/64)%2?.25:.75),plain=new Float32Array(4096).fill(.5);
+ assert.notDeepEqual(striped,plain);assert.deepEqual(reduce(striped),reduce(plain));
+});
+test('after practice, a summary with fewer numbers rebuilds the held-out drawings worse at every step',()=>{
+ const network=createNetwork('autoencoder'),train=dataset('autoencoder'),held=dataset('autoencoder','test');
+ for(let epoch=0;epoch<15;epoch++)for(let i=0;i<train.length;i+=8)trainBatch(network,train.slice(i,i+8));
+ // The page removes first the sheet that matters least; here the average is measured over all test drawings.
+ const loss=removed=>held.reduce((n,s)=>n+mse(decode(network,forward(network,s.input).latent.data.map((v,i)=>removed.includes(i%4)?0:v)),s.target),0)/held.length;
+ const removed=[];let previous=loss(removed);
+ while(removed.length<3){
+  const next=[0,1,2,3].filter(c=>!removed.includes(c)).map(c=>({c,value:loss([...removed,c])})).reduce((a,b)=>b.value<a.value?b:a);
+  assert.ok(next.value>previous,`${next.value} > ${previous}`);removed.push(next.c);previous=next.value;
+ }
+});
+test('super-resolution: after one round the fixed rules still win; after the 30 of the page the network wins most drawings and loses the gradient',()=>{
+ const network=createNetwork('superresolution'),train=dataset('superresolution'),held=dataset('superresolution','test');
+ const target=Float32Array.from({length:4096},(_,i)=>.15+.7*(i%64+Math.floor(i/64))/126),gradient={input:reduce(target),target};
+ const wins=s=>{const e=mse(forward(network,s.input).output,s.target);return e<mse(resize(s.input,32,'nearest'),s.target)&&e<mse(resize(s.input,32),s.target);};
+ for(let epoch=0;epoch<30;epoch++){
+  // The same shuffle as the worker.
+  const order=Array.from({length:train.length},(_,i)=>i),rng=random(430+epoch);for(let i=order.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  for(let i=0;i<order.length;i+=8)trainBatch(network,order.slice(i,i+8).map(k=>train[k]));
+  if(epoch===0)assert.equal(held.filter(wins).length,0);
+ }
+ assert.equal(held.filter(wins).length,23);assert.equal(wins(gradient),false);
+});
+test('a test drawing can be painted on as a copy, and chapter 04 stops claiming an original once it is painted',async()=>{
+ const source=await read('autoencoder/src/app.js');
+ assert.match(source,/test: \(\) => input\.slice\(\)/);assert.match(source,/last = \[x, y\]; sample = 'own';/);
+ const scene=(await read('superresolution/index.html')).match(/<section id="tu-dibujo"[\s\S]*?<\/section>/)[0];
+ assert.doesNotMatch(scene,/original"|El original|diferencia/);
 });

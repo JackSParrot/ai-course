@@ -1,17 +1,5 @@
 <!doctype html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f6f5f0">
-  <title>Neural Racing — Capítulo 06</title>
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./map-editor.css">
-  <link rel="stylesheet" href="./topology-editor.css">
-  <link rel="stylesheet" href="./training.css">
-</head>
-<body>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17372e"><title>Coches — Una red al volante</title><link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="stylesheet" href="../tokens/paper.css"><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./map-editor.css"><link rel="stylesheet" href="./topology-editor.css"><link rel="stylesheet" href="./training.css"></head><body class="paper-page">
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
@@ -20,28 +8,51 @@
     <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3M17 14l4 4-4 4M3 18h3c2 0 3-2 4-4M14 9c1-2 2-3 4-3h3M17 2l4 4-4 4"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
   </svg>
+<main>
+<section id="mirar" class="scene" aria-labelledby="look-title"><h1 id="look-title">Entran seis números, salen dos decisiones.</h1>
+<p class="scene-lead">Cinco rayos miden la distancia a los bordes; el sexto número es la velocidad. La red neuronal los convierte en volante y pedales.</p>
+<div class="scene-controls"><button type="button" id="look-play" class="button button-primary"></button><div id="look-places" class="paper-choices" role="group" aria-label="Coloca el coche"></div></div>
+<div class="track-split look-split">
+<div class="paper-desk track-desk"><canvas id="look-canvas" class="paper-track" role="img" aria-label="Un coche recorre el circuito. Cinco rayos miden la distancia a los bordes."></canvas></div>
+<div id="look-inside" class="inside" data-i18n-ignore></div></div>
+<p id="look-status" class="scene-status" data-i18n-ignore></p><p id="look-live" class="paper-live" aria-live="polite" data-i18n-ignore></p></section>
 
-  <header class="site-header">
-    <a class="brand" href="./" aria-label="Neural Racing, inicio">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      neural<span class="brand-slash">/</span><strong>racing</strong>
-    </a>
-    <span class="lab-label">CAPÍTULO <b>06</b></span>
-    <a class="guide-link" href="#guia">Cómo funciona <span aria-hidden="true">↗</span></a>
-  </header>
+<section id="azar" class="scene" aria-labelledby="random-title"><h2 id="random-title">La misma red, con otros números, conduce de otra manera.</h2>
+<p class="scene-lead">Estos seis coches llevan la misma red: 70 pesos y sesgos. Solo cambian sus valores, elegidos al azar. Aún no han aprendido nada.</p>
+<div class="scene-controls"><button type="button" id="random-go" class="button button-primary"></button><button type="button" id="random-again" class="button button-outline">Repetir con los mismos números</button></div>
+<div class="track-split">
+<div class="paper-desk blue track-desk"><canvas id="random-canvas" class="paper-track" role="img" aria-label="Seis coches con redes al azar en el mismo circuito."></canvas></div>
+<div id="random-cars" class="driver-list" data-i18n-ignore></div></div>
+<p id="random-status" class="scene-status" data-i18n-ignore></p><p id="random-live" class="paper-live" aria-live="polite" data-i18n-ignore></p>
+<p class="scene-fine">Cada cuadrito es un número de la red: verde si es positivo, naranja si es negativo, más intenso cuanto más lejos de cero.</p></section>
 
-  <main>
-    <section class="intro" aria-labelledby="page-title">
-      <div>
-        <p class="eyebrow"><span></span> REDES NEURONALES EN LA PISTA</p>
-        <h1 id="page-title">Cinco sensores.<br class="mobile-break"> Distintas decisiones.</h1>
-        <p class="intro-copy">Mira lo que ve un coche. Descubre cómo decide una red neuronal.</p>
-      </div>
-      <div class="stack-note"><span class="code-braces">{ }</span><div>JavaScript puro<small>Sin librerías. A la vista.</small></div></div>
-    </section>
+<section id="evolucion" class="scene" aria-labelledby="evolve-title"><h2 id="evolve-title">Se prueban 24 redes y se copian las mejores.</h2>
+<p class="scene-lead">Nadie les dice cuándo girar. Se mide, sobre todo, hasta dónde llegan. Es un entrenamiento real: tu navegador lo calcula ahora.</p>
+<div class="scene-controls"><button type="button" id="evolve-next" class="button button-primary"></button><button type="button" id="evolve-auto" class="button button-outline"></button><button type="button" id="evolve-reset" class="button button-outline">Empezar de nuevo</button><p class="desk-count" data-i18n-ignore><strong id="evolve-generation"></strong><span id="evolve-case"></span></p></div>
+<div class="track-split">
+<div><div class="paper-desk violet track-desk"><canvas id="evolve-canvas" class="paper-track" role="img" aria-label="Las 24 redes de la generación conducen en uno de los circuitos de entrenamiento."></canvas></div><div id="evolve-legend" class="paper-legend scene-fine" data-i18n-ignore></div></div>
+<div class="evolve-side"><ol id="evolve-steps" class="evolve-steps" data-i18n-ignore></ol><div class="paper-note evolve-chart"><b>Recorridos que completa la mejor red, de 16</b><div id="evolve-bars" class="evolve-bars" role="img"></div><small>Generación</small></div></div></div>
+<p id="evolve-status" class="scene-status" data-i18n-ignore></p><p id="evolve-live" class="paper-live" aria-live="polite" data-i18n-ignore></p></section>
 
+<section id="prueba" class="scene" aria-labelledby="test-title"><h2 id="test-title">La prueba de verdad es una pista nueva.</h2>
+<p class="scene-lead">Ninguna de estas pistas se usó para entrenar. El campeón corre con sus números fijos; a su lado va la mejor red de la primera generación.</p>
+<div class="scene-controls"><button type="button" id="test-go" class="button button-primary"></button><div id="test-tracks" class="paper-choices" role="group" aria-label="Elige una pista nueva"></div></div>
+<div class="track-split">
+<div class="paper-desk track-desk"><canvas id="test-canvas" class="paper-track" role="img" aria-label="Dos coches en una pista que no se usó para entrenar."></canvas></div>
+<div id="test-cars" class="driver-list two" data-i18n-ignore></div></div>
+<p id="test-status" class="scene-status" data-i18n-ignore></p><p id="test-live" class="paper-live" aria-live="polite" data-i18n-ignore></p>
+<p id="test-origin" class="scene-fine" data-i18n-ignore></p></section>
+
+<section class="scene" aria-labelledby="ideas-title"><h2 id="ideas-title">Tres ideas para llevar</h2>
+<div class="idea-notes"><div class="paper-note"><strong>La red convierte medidas en acciones.</strong><p>No ve la pista entera: solo decide con los números que recibe.</p></div>
+<div class="paper-note"><strong>Aprender es cambiar sus números.</strong><p>Aquí se prueban muchas redes y se copian las buenas con pequeños cambios.</p></div>
+<div class="paper-note"><strong>Se comprueba en un sitio nuevo.</strong><p>Una vuelta buena es buena señal, pero no garantiza todas las pistas.</p></div></div></section>
+
+<section id="laboratorio" class="scene" aria-labelledby="lab-title"><h2 id="lab-title">Para saber más: el laboratorio completo</h2>
+<p class="scene-lead">Dibuja circuitos, cambia las redes, entrena con tus ajustes y mira cada número.</p>
+<details id="lab-design" class="paper-more"><summary>Circuitos y redes: crea los tuyos</summary><div>
     <section class="map-library" aria-labelledby="map-library-title">
-      <div class="map-library-heading"><div><p class="eyebrow">MAPAS DEL EXPERIMENTO</p><h2 id="map-library-title">Diseña. Guarda. Compara.</h2></div><button id="new-map-button" type="button" class="button button-primary">+ Nuevo mapa</button></div>
+      <div class="map-library-heading"><div><h2 id="map-library-title">Diseña. Guarda. Compara.</h2></div><button id="new-map-button" type="button" class="button button-primary">+ Nuevo mapa</button></div>
       <div class="map-selection"><label for="active-map">Circuito actual<select id="active-map"></select></label><span id="active-map-purpose" class="purpose-tag"></span><button id="edit-map-button" class="button button-outline" type="button">Editar circuito</button><button id="export-map-button" class="button button-quiet" type="button">Exportar</button><button id="import-map-button" class="button button-quiet" type="button">Importar</button><input id="import-map-file" type="file" accept=".json,application/json" hidden></div>
       <details id="map-library-details" class="map-library-details"><summary><span>Organizar entrenamiento y prueba</span><span id="map-plan-summary"></span></summary><p class="map-help">Elige 3 o 4 circuitos para entrenar y reserva otro para la prueba final. Cada mapa tiene un solo uso. Al reservar una nueva prueba, la anterior queda libre.</p><div id="map-cards" class="map-cards"></div><p id="map-plan-status" class="map-help"></p></details>
       <p class="map-phase-note">El entrenador usa solo los mapas marcados como Entrenamiento. Cambiar el circuito de la carrera conserva las redes.</p>
@@ -49,14 +60,15 @@
     </section>
 
     <section class="topology-bar" aria-labelledby="topology-bar-title">
-      <div><p class="eyebrow">TIPOS DE COCHE</p><h2 id="topology-bar-title">Distintas formas de decidir.</h2><p>Elige entradas, acciones y capas. Compara las redes en una misma pista.</p></div>
+      <div><h2 id="topology-bar-title">Distintas formas de decidir.</h2><p>Elige entradas, acciones y capas. Compara las redes en una misma pista.</p></div>
       <div id="topology-summary" class="topology-summary"></div>
       <button id="open-topology-editor" class="button button-primary" type="button">Editar topologías <span aria-hidden="true">↗</span></button>
       <p id="topology-message" class="topology-message" role="status" aria-live="polite"></p>
     </section>
-
+</div></details>
+<details id="lab-training" class="paper-more"><summary>Entrenamiento con todos los ajustes</summary><div>
     <section id="entrenamiento" class="training-lab" aria-labelledby="training-title">
-      <div class="training-heading"><div><p class="eyebrow">APRENDER POR SELECCIÓN Y MUTACIÓN</p><h2 id="training-title">Aprender, generación a generación.</h2><p>No les decimos qué botón pulsar. Probamos redes y conservamos las que conducen mejor.</p></div><span id="training-state" class="training-state">LISTO PARA EMPEZAR</span></div>
+      <div class="training-heading"><div><h2 id="training-title">Aprender, generación a generación.</h2><p>No les decimos qué botón pulsar. Probamos redes y conservamos las que conducen mejor.</p></div><span id="training-state" class="training-state">LISTO PARA EMPEZAR</span></div>
       <div class="training-steps" aria-label="Los tres pasos del algoritmo">
         <div data-training-phase="evaluate"><b>1</b><div><strong>Evaluar</strong><p>Mismos mapas y salidas para todos. Los pesos no cambian mientras conducen.</p></div></div>
         <div data-training-phase="select"><b>2</b><div><strong>Seleccionar</strong><p>Clasificar los resultados de cada tipo y elegir las redes que serán padres.</p></div></div>
@@ -87,7 +99,8 @@
       <div class="training-results"><div><h3>Del entrenamiento a la pista</h3><p id="training-results-note">Tras seleccionar una generación, podrás conducir con el mejor de cada tipo.</p></div><div><button id="training-use" class="button button-primary" type="button" disabled>Usar campeones en carrera</button><button id="training-test" class="button button-outline" type="button" disabled>Probar en mapa reservado</button><button id="training-save" class="button button-quiet" type="button" disabled>Guardar campeones</button><button id="training-load" class="button button-quiet" type="button" disabled>Recuperar guardados</button></div></div>
       <p id="training-message" class="training-message" role="status" aria-live="polite"></p>
     </section>
-
+</div></details>
+<details id="lab-race" class="paper-more"><summary>Carrera libre e inspector de la red</summary><div>
     <section id="carrera" class="workspace" aria-label="Simulación de coches">
       <div class="circuit-column">
         <div class="toolbar">
@@ -151,23 +164,26 @@
       <div><span class="experiment-symbol" aria-hidden="true">↗</span><p><strong>Seis coches. Distintas formas de decidir.</strong><span>Reinicia para repetir. Cambia los pesos para explorar otras decisiones.</span></p></div>
       <button id="randomize-button" class="button button-outline" type="button"><svg class="icon"><use href="#shuffle"/></svg>Nuevas redes</button>
     </section>
-
-    <section id="guia" class="guide" aria-labelledby="guide-title">
-      <div class="guide-heading"><p class="eyebrow">EL EXPERIMENTO, PASO A PASO</p><h2 id="guide-title">Del entorno a una decisión.</h2></div>
+</div></details>
+<details id="guia" class="paper-more"><summary>Cómo funciona por dentro</summary><div>
       <div class="guide-steps">
         <article><span class="guide-number">01 / PERCIBIR</span><h3>Cinco rayos y la velocidad.</h3><p>Los rayos apuntan a las 10, 11, 12, 1 y 2 del coche. Elige qué distancias y si la velocidad entran en la red: en unidades reales o divididas por su máximo para obtener valores de 0 a 1.</p></article>
         <article><span class="guide-number">02 / PROCESAR</span><h3>Multiplicar. Sumar. Activar.</h3><p>Cada neurona multiplica entradas por pesos, añade un sesgo y aplica sigmoide o ReLU. Prueba otras capas ocultas: la sigmoide limita la salida a 0–1; ReLU deja pasar los valores positivos.</p></article>
         <article><span class="guide-number">03 / ACTUAR</span><h3>De una acción a los botones.</h3><p>Una salida puede avanzar, girar, frenar o combinar avance y giro. Activa las salidas mayores que 0,5 o elige solo la de mayor valor. Cada acción pulsa los botones correspondientes.</p></article>
       </div>
-      <details class="code-explainer"><summary>Abre el capó: una neurona en JavaScript <span aria-hidden="true">+</span></summary><div><pre><code>let suma = sesgo;
+      <h3>Una neurona en JavaScript</h3>
+      <div class="code-explainer"><div><pre><code>let suma = sesgo;
 for (let i = 0; i &lt; entradas.length; i++) {
   suma += entradas[i] * pesos[i];
 }
 const salida = activacion === "relu"
   ? Math.max(0, suma)
-  : 1 / (1 + Math.exp(-suma));</code></pre><p><strong>Inferencia y aprendizaje.</strong> Mientras conducen, las redes calculan salidas con pesos fijos. El entrenador compara los resultados y crea nuevas generaciones con selección y mutación. «Nuevas redes» solo genera pesos al azar.<br><br>Si se pulsan ambos pedales, prevalece el freno. Los dos giros a la vez se cancelan. Los coches detectan los bordes y se detienen al tocarlos; en esta versión no chocan entre sí.</p></div></details>
-    </section>
-  </main>
+  : 1 / (1 + Math.exp(-suma));</code></pre><p><strong>Inferencia y aprendizaje.</strong> Mientras conducen, las redes calculan salidas con pesos fijos. El entrenador compara los resultados y crea nuevas generaciones con selección y mutación. «Nuevas redes» solo genera pesos al azar.<br><br>Si se pulsan ambos pedales, prevalece el freno. Los dos giros a la vez se cancelan. Los coches detectan los bordes y se detienen al tocarlos; en esta versión no chocan entre sí.</p></div></div>
+      <ul class="lab-notes"><li><strong>Dos decisiones, cuatro salidas.</strong> La red de las escenas tiene seis entradas, seis neuronas intermedias y cuatro salidas: avanzar, avanzar a la derecha, avanzar a la izquierda y frenar. Gana la de mayor valor.</li><li><strong>El volante del dibujo.</strong> La red decide 60 veces por segundo y alterna izquierda y derecha para corregir. En marcha, el dibujo muestra la media de los últimos instantes.</li><li><strong>Los 16 recorridos.</strong> Son cuatro circuitos, en los dos sentidos y desde dos salidas. La escena muestra uno mientras se calculan todos.</li><li><strong>Cada generación.</strong> Pasan intactas 2 redes, se crean 20 copias con cambios a partir de las 6 mejores y entran 2 nuevas al azar. No se mezclan dos padres, a diferencia de la mazmorra.</li><li><strong>El mismo azar cada vez.</strong> La escena parte siempre de la misma semilla para poder repetirla. En el laboratorio puedes cambiarla.</li></ul>
+</div></details></section>
+
+<section class="scene" aria-labelledby="bridge-title"><h2 id="bridge-title">Ahora, el lenguaje.</h2><p class="scene-lead">Una red solo recibe números. Para darle texto, primero hay que convertirlo en tokens.</p><a href="../tokens/" class="button button-primary">Ir al capítulo 07 · Tokens →</a></section>
+</main>
 
   <dialog id="map-editor" class="map-editor" aria-labelledby="editor-title">
     <div class="editor-heading"><div><p class="eyebrow">EDITOR DE CIRCUITOS</p><h2 id="editor-title">Dibuja tu próximo desafío.</h2></div><button id="close-editor-button" class="button button-outline" type="button" aria-label="Cerrar editor">Cerrar <span aria-hidden="true">×</span></button></div>
@@ -216,8 +232,7 @@ const salida = activacion === "relu"
     </form>
   </dialog>
 
-  <footer><span>neural / racing <b>·</b> un experimento para aprender</span><span>04 — Sensores, red y controles</span></footer>
-  <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
-  <script type="module" src="./src/app.js"></script>
-</body>
-</html>
+<footer><span>neural / labs · los coches</span><span>Una demostración en dos dimensiones; no reproduce un coche real.</span></footer>
+<p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+<script type="module" src="./src/app.js"></script>
+</body></html>

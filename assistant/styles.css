@@ -1,0 +1,59 @@
+/* Chapter 10: a pile to read, before and after, a prize for one answer, and two groups of raters. */
+.scene>.scene-controls{margin-top:0}
+.work-bar{height:8px;margin:10px 0 0;border-radius:4px;overflow:hidden;visibility:hidden;background:var(--desk-line)}
+.work-bar.active{visibility:visible}.work-bar span{display:block;width:0;height:100%;background:#b1603f}
+#base .desk-count{margin:0 0 0 auto}.scene>.scene-status{min-height:1.5em;margin-top:16px}
+.base-desk{height:clamp(200px,27vh,300px)}.talk-desk{min-height:208px;display:grid}
+.desk-notes{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:26px;align-content:center}
+.base-desk .desk-notes{height:100%}
+.desk-notes.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.desk-notes .paper-note{background:var(--desk-sheet);font-size:17px;line-height:1.55}.desk-notes .paper-note p{white-space:normal}
+.desk-notes.three .paper-note{font-size:15px}
+.desk-notes>.paper-note:nth-child(odd){rotate:-.5deg}.desk-notes>.paper-note:nth-child(even){rotate:.5deg}
+.given{color:var(--desk-soft)}
+.written{padding:1px 3px;border-radius:3px;background:#ffd766;color:#26302a;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cue{margin-left:6px;font-weight:700;color:#b1603f}
+.appearing{animation:piece-in .2s backwards}@keyframes piece-in{from{opacity:0}}
+.flying{position:fixed;z-index:20;margin:0;pointer-events:none;overflow:hidden}
+.desk-hint{grid-column:1/-1;margin:0;text-align:center;font-size:16px;color:var(--desk-on)}
+/* 3 · the prize */
+#preferencias .talk-desk{min-height:234px}#preferencias .seat{justify-content:space-between}.from-person{margin-left:auto}.translated{display:block;margin-top:3px;font-size:14px;color:var(--desk-soft)}
+.seat .from-person+.paper-person{margin-left:0}
+.from-person::before{left:auto;right:-13px;border-right:0;border-left:14px solid var(--desk-sheet)}
+#pick-notes{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.paper-page .desk-notes .answer-card{display:block;width:100%;min-height:128px;border:3px solid transparent;border-radius:4px;background:var(--desk-sheet);color:var(--desk-ink);font:inherit;font-size:17px;text-align:left;white-space:normal;opacity:1}
+.paper-page .desk-notes .answer-card:not(:disabled):hover{border-color:#b1603f;background:var(--desk-note);color:var(--desk-ink)}
+.paper-page .desk-notes .answer-card.chosen{border-color:#b1603f;background:var(--desk-note)}
+.answer-card b{font-size:13px}.answer-card p{margin:4px 0 10px}
+.chosen-tag{position:absolute;right:-8px;top:-14px;padding:5px 11px;border-radius:6px;background:#8f452a;color:#fff;font-size:14px;font-weight:600;rotate:3deg}
+.tally{display:grid;gap:4px;margin-top:6px;font-size:14px;color:var(--desk-ink)}
+.dots{display:flex;gap:3px}.dots i{flex:1;max-width:16px;aspect-ratio:1/1.2;border:1px solid #8b8a7e;border-radius:2px}.dots .on{background:#b1603f;border-color:#8f452a}
+/* 4 · the raters */
+.rater-desks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+.rater-desks .seat{min-height:92px;padding:0 20px;gap:10px}.rater-desks .seat .paper-robot{width:92px}.rater-desks .seat .paper-person{width:70px;margin:0 8px -8px 0}
+.answers-desk{padding:22px 24px}.answer-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px 9px}
+.answer-sheet{display:grid;place-items:center;height:clamp(32px,5vh,44px);border-radius:3px;background:var(--desk-sheet);color:var(--desk-ink);font:700 19px/1 'Segoe UI',Arial,sans-serif;box-shadow:1px 2px 3px rgba(45,38,25,.35)}
+.answer-sheet[data-kind=truth]{color:#2f6a3a}.answer-sheet[data-kind=agree]{background:var(--desk-red);color:#fff}.answer-sheet[data-kind=blank]{opacity:.6}
+.paper-legend .answer-sheet{width:22px;height:26px;font-size:14px}
+.rater-desks .desk-count{margin-top:12px}.rater-desks .desk-count strong{font-size:21px}
+.sample-answer{min-height:3em;margin:8px 0 0;font-size:15px;line-height:1.7;color:var(--desk-text)}
+.verdict-tag{font-weight:600;color:var(--desk-title);white-space:nowrap}
+/* Folded tools */
+.two-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}.two-tools>div{min-width:0}
+.paper-more .field-label{font-size:15px;color:var(--desk-title)}.paper-more input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--desk-line);border-radius:8px;font:15px Consolas,monospace}
+.paper-more .chip{min-height:38px;font-size:14px}.paper-more .rater-controls label{font-size:15px}.paper-more .rater-controls input{min-height:28px}
+.paper-more .ask-grid label{font-size:14px;margin-bottom:12px}.paper-more .ask-grid select{min-height:42px;font-size:15px;min-width:0}
+.paper-more h3{margin:22px 0 8px;color:var(--desk-title)}.paper-more table{font-size:15px}.paper-more th{font-size:13px}.runs-scroll{overflow-x:auto}
+.paper-more .chart-legend{font-size:14px}#pref-chart{width:100%;height:auto}
+.tool-output{min-height:3.2em;margin:10px 0;padding:12px 14px;border-radius:4px;background:var(--desk-sheet);color:var(--desk-ink);line-height:1.6;box-shadow:1px 3px 6px var(--desk-shadow);overflow-wrap:anywhere}
+.tool-output .verdict-tag{color:var(--desk-ink)}.answer-compare>div{background:none;padding:0}
+@media(max-width:800px){
+ #base .desk-count{margin:0;width:100%;min-height:29px}
+ .base-desk{height:auto;min-height:270px;display:grid}
+ .desk-notes,.desk-notes.three,.two-tools{grid-template-columns:1fr}.desk-notes{gap:12px;padding:18px 16px}
+ .desk-notes .paper-note,.desk-notes.three .paper-note{font-size:15px;padding:10px 13px}
+ #pick-notes{grid-template-columns:1fr}.paper-page .desk-notes .answer-card{min-height:0;font-size:15px}
+ .rater-desks{grid-template-columns:1fr;gap:22px}.rater-desks .seat{min-height:80px;padding:0 10px}.rater-desks .seat .paper-robot{width:70px}.rater-desks .seat .paper-person{width:52px}
+ .answers-desk{padding:18px 16px}.answer-grid{gap:5px}.answer-sheet{height:30px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.appearing{animation:none}}

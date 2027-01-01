@@ -14,22 +14,33 @@ test('the chapter 17 page says that its examples and figures are illustrations',
   for (const idea of ['Un sub-agente es una misión con su propia mesa.', 'Cada tarea, con quien mejor la haga.', 'Una mesa despejada aguanta más.']) assert.ok(html.includes(idea), idea);
 });
 
-test('every text of the chapter 17 page and its script has an English translation', async () => {
+test('every text of the chapter 17 page has an English translation, and its script carries its own', async () => {
   const html = (await read('subagents/index.html')).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<code>[^<]*<\/code>/g, '<x>');
   const texts = [...html.matchAll(/>([^<]+)</g), ...html.matchAll(/(?:aria-label|title)="([^"]+)"/g)].map(m => m[1].trim()).filter(t => /[a-záéíóúñ]/i.test(t));
   const same = new Set(['neural /', 'labs']);
   for (const text of texts) if (!same.has(text)) assert.ok(Object.hasOwn(english, text), text);
-  // say('…', '…') carries its own English: leave both halves out.
-  const app = (await read('subagents/src/app.js')).replace(/say\(('[^']*'|`[^`]*`), ('[^']*'|`[^`]*`)\)/g, '');
-  const strings = [...app.matchAll(/'([^'\n]*)'/g)].map(m => m[1].trim())
-    .filter(t => /[a-záéíóúñ]{2}/i.test(t) && /\s|^[A-ZÁÉÍÓÚ¿«¡]/.test(t) && !/\$\{|==|=>|^\./.test(t) && !/^[a-z-]+( [a-z-]+)*$/.test(t));
-  assert.ok(strings.length > 80, String(strings.length));
-  for (const text of strings) assert.ok(Object.hasOwn(english, text), text);
+  // Every sentence in the script goes through say('…', '…') with its English beside it.
+  const source = await read('subagents/src/app.js'), pair = /say\(('[^']*'|`[^`]*`), ('[^']*'|`[^`]*`)\)/g;
+  assert.ok([...source.matchAll(pair)].length > 80, 'the script is bilingual');
+  const loose = [...source.replace(pair, '').matchAll(/['`]([^'`\n]*)['`]/g)].map(m => m[1])
+    .filter(t => /[a-záéíóúñ]{3,}\s+[a-záéíóúñ]{2,}|[áéíóúñ¿¡«]/i.test(t) && !/\$\{|=>/.test(t) && !/^[a-z0-9 -]+$/.test(t));
+  assert.deepEqual(loose, []);
 });
 
-test('the long-run figures follow from the per-step sizes', async () => {
-  // 20.000 to start, 60.000 per step alone and 10.000 with helpers: half the desk by step 9 and step 49.
+test('the amounts of paper on the desk follow from the per-step sizes', async () => {
+  // 20.000 to start, 60.000 per step alone and 10.000 with helpers: half the desk at step 8 and step 48.
   const app = await read('subagents/src/app.js');
-  assert.match(app, /const BASE = 20_000/);
-  for (const size of ['30_000', '5_000', '20_000', '2_000', '1_000']) assert.ok(app.includes(size), size);
+  const number = name => Number(app.match(new RegExp(`const ${name} = ([\\d_]+)`))[1].replaceAll('_', ''));
+  const parts = mode => [...app.match(new RegExp(`${mode}: \\{ (search[^}]+)\\}`))[1].matchAll(/: ([\d_]+)/g)].map(m => Number(m[1].replaceAll('_', '')));
+  const base = number('BASE'), sheet = number('SHEET'), capacity = number('WINDOW');
+  assert.deepEqual(parts('alone'), [30_000, 5_000, 5_000, 20_000]);
+  assert.deepEqual(parts('helped'), [2_000, 5_000, 1_000, 2_000]);
+  const sum = list => list.reduce((a, b) => a + b, 0), half = mode => Math.ceil((capacity / 2 - base) / sum(parts(mode)));
+  assert.equal(half('alone'), 8); assert.equal(half('helped'), 48);
+  // A desk holds 20 × 10 sheets, and every step alone leaves whole sheets.
+  assert.equal(capacity / sheet, 200);
+  for (const size of [base, ...parts('alone'), sum(parts('helped'))]) assert.equal(size % sheet, 0, String(size));
+  // With helpers a step leaves two sheets: the work and one with the three short results.
+  assert.match(app, /helped: \['work', 'result'\]/);
+  assert.equal(sum(parts('helped')) / sheet, 2);
 });

@@ -1,0 +1,63 @@
+/* Chapter 18: the dial and its paper, the power bill, the race of five levels and the choosing game. */
+.level-bars{display:inline-flex;align-items:flex-end;gap:3px;height:20px}
+.level-bars i{width:5px;border-radius:2px;background:currentColor;opacity:.22}.level-bars i.on{opacity:1;background:#b1603f}
+.level-bars i:nth-child(1){height:6px}.level-bars i:nth-child(2){height:9px}.level-bars i:nth-child(3){height:13px}.level-bars i:nth-child(4){height:16px}.level-bars i:nth-child(5){height:20px}
+/* 1 · the dial */
+.dial-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.dial{width:78px;flex:none}.dial svg{display:block;overflow:visible}
+.dial .face{fill:var(--desk-sheet);filter:drop-shadow(2px 4px 4px var(--desk-shadow))}.dial .tick{stroke:var(--desk-text);stroke-width:4;stroke-linecap:round}
+.dial .hand{transform:rotate(var(--angle));transition:transform .5s cubic-bezier(.3,1.4,.5,1)}.dial .hand path{stroke:#b1603f;stroke-width:8;stroke-linecap:round}
+.dial-levels{margin:0;flex-wrap:nowrap}
+.paper-page .dial-levels .paper-choice{display:grid;grid-template-columns:auto auto;align-items:center;gap:0 9px;min-width:112px;padding:7px 12px;text-align:left}
+.dial-levels .level-bars{grid-row:span 2}.dial-levels strong{font-size:15px;line-height:1.25}.dial-levels small{font-size:12px;line-height:1.25;color:var(--desk-soft)}
+.dial-row .button{margin-left:auto;min-width:176px}
+.dial-seat{min-height:112px;margin-top:4px}.dial-seat .paper-robot{width:104px}
+.dial-seat .paper-note{max-width:300px;margin-bottom:22px;padding:10px 14px}#dial-answer{flex:none;width:250px;margin-left:auto}#dial-answer p{font-weight:600}
+.dial-desk{height:clamp(150px,21vh,220px)}.dial-desk .paper-pile{inset:32px 34px}.dial-desk .paper-sheet{width:3.2%}
+#mando{padding-top:20px}#mando .desk-count{display:grid;gap:2px;margin:0 auto 22px;text-align:center}#dial-status{min-height:1.5em;margin-top:16px}
+/* 2 · the trap */
+#facturas .scene-controls{margin:0 0 18px}#trap-status{min-height:3em;margin-bottom:14px;font-size:18px}
+.trap-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:34px;align-items:start}
+.bill-sheet{min-height:396px;padding:18px 22px;border-radius:4px;background:var(--desk-sheet);color:var(--desk-ink);box-shadow:2px 6px 12px var(--desk-shadow)}
+.bill-sheet pre{margin:0;font:14.5px/1.38 Consolas,monospace;white-space:pre-wrap;color:inherit;background:none}
+.bill-sheet mark{display:block;margin:0 -8px;padding:0 8px;border-left:4px solid #b1603f;background:#f7d98a;color:inherit;font-weight:700}
+.trap-desk{height:396px}.trap-desk .paper-pile .paper-sheet{width:6%}
+.trap-notes{display:grid;gap:16px;align-content:start}.trap-notes .paper-note{padding:14px 18px}.trap-notes p{font:600 21px/1.3 var(--desk-serif)}.trap-notes .extra{background:var(--desk-sheet);border-left:6px solid var(--desk-red)}.trap-notes .extra p{font-size:30px;color:var(--desk-red)}
+.trap-bad{position:absolute;left:calc(50% - 60px);top:calc(50% - 52px);z-index:1;display:grid;justify-items:center;gap:6px;width:120px}
+.trap-bad .paper-sheet{position:static;transform:none;width:54px;outline:4px solid var(--desk-red);outline-offset:2px}.trap-bad span{padding:2px 10px;border-radius:10px;background:var(--desk-sheet);color:var(--desk-ink);font-size:14px;font-weight:600;box-shadow:1px 2px 4px var(--desk-shadow)}
+/* 3 · the race */
+.race-task{min-height:1.5em;margin:10px 0 0;font-size:16px;color:var(--desk-title)}
+.race-legend{margin:6px 0 14px}.race-legend i{width:22px;height:12px;border-radius:3px;background:#4f7ca8}.race-legend span+span i{background:#d49a22}
+.race{display:grid;gap:8px;padding:24px 26px}
+.race-row{position:relative;display:grid;grid-template-columns:auto 92px minmax(0,1fr) 178px;align-items:center;gap:16px;min-height:52px;padding:6px 16px;border-radius:6px;background:var(--desk-sheet);color:var(--desk-ink);box-shadow:1px 3px 6px var(--desk-shadow);transition:opacity .3s}
+.race-row.waiting{opacity:.5;box-shadow:none}.race-row.now{outline:3px solid #b1603f}
+.race-level strong{display:block;font-size:16px;line-height:1.2}.race-row small{font-size:12.5px;color:var(--desk-soft)}
+.race-lines{display:grid;gap:4px}.race-line{display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center;gap:10px;min-height:18px}
+.race-track i{display:block;height:13px;border-radius:3px;background:#4f7ca8;transition:width .7s cubic-bezier(.3,.8,.3,1)}.race-line.usd i{background:#d49a22}
+.race-line b{font-size:14px;line-height:1.2;white-space:nowrap}
+.race-marks{display:flex;flex-wrap:wrap;gap:3px 5px}.race-marks i{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#467a50;color:#fff;font:700 14px/1 sans-serif}.race-marks .miss{background:var(--desk-red);border-radius:5px}.race-marks small{flex-basis:100%}
+.race-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;min-height:76px;margin-top:16px}.race-foot .scene-status{flex:1 1 420px}
+/* 4 · how to choose */
+.choose-task{display:grid;gap:4px;max-width:680px;min-height:100px;margin:8px auto 22px;align-content:center;text-align:center}.choose-task p{font-size:20px;line-height:1.35}
+.choose-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.paper-page .choose-level{display:grid;justify-items:center;gap:4px;padding:18px 10px;border:3px solid transparent;border-radius:20px;background:var(--desk-sheet);color:var(--desk-ink);box-shadow:0 7px 15px var(--desk-shadow)}
+.choose-level .level-bars{height:40px;gap:5px;margin-bottom:6px}.choose-level .level-bars i{width:10px;border-radius:3px}.choose-level .level-bars i:nth-child(1){height:12px}.choose-level .level-bars i:nth-child(2){height:19px}.choose-level .level-bars i:nth-child(3){height:26px}.choose-level .level-bars i:nth-child(4){height:33px}.choose-level .level-bars i:nth-child(5){height:40px}
+.choose-level strong{font:600 20px/1.3 var(--desk-serif)}.choose-level span:not(.level-bars){font-size:14px;color:var(--desk-soft)}
+.choose-level:not(:disabled):hover{transform:translateY(-3px)}.paper-page .choose-levels .choose-level:disabled{opacity:1}
+.paper-page .choose-level.best{outline:4px solid #4f8257}.choose-level.missed{outline:4px dashed var(--desk-red)}.paper-page .choose-levels .choose-level.idle{opacity:.5}
+/* Folded details */
+.prompt+.prompt{margin-top:22px}.prompt .paper-note{margin:8px 0}.paper-more .effort-bars{margin:14px 0}.paper-more p:empty{display:none}
+@media(max-width:1000px){.dial-levels{flex-wrap:wrap}.dial-row .button{margin-left:0}}
+@media(max-width:800px){
+ .dial{width:58px}.dial-row .button{flex:1;order:1}
+ .dial-levels{order:2;flex:0 0 100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ .paper-page .dial-levels .paper-choice{grid-template-columns:1fr;justify-items:center;align-content:start;gap:2px;min-width:0;padding:7px 2px;text-align:center}.dial-levels .level-bars{grid-row:auto}.dial-levels strong{font-size:13px}.dial-levels small{font-size:11px}
+ .dial-seat{gap:8px;padding:0 4px;margin-top:10px}.dial-seat .paper-robot{width:66px}.dial-seat .paper-note{flex:1;font-size:13px;padding:8px 10px;margin-bottom:14px}#dial-answer{width:36%}#dial-answer:empty{display:none}
+ .dial-seat{flex-wrap:wrap}#mando .desk-count{order:-1;flex:0 0 100%;min-height:50px;margin:0}
+ .dial-desk{height:170px}.dial-desk .paper-pile{inset:22px 20px}.dial-desk .paper-sheet{width:15px}
+ .trap-layout{grid-template-columns:1fr;gap:16px}.bill-sheet{min-height:0;padding:12px}.bill-sheet pre{font-size:min(12px,2.75vw)}.trap-desk{height:270px}.trap-desk .paper-pile .paper-sheet{width:19px}.trap-notes{gap:9px}.trap-notes .paper-note{padding:9px 14px}.trap-notes p{font-size:18px}.trap-notes .extra p{font-size:24px}
+ .race{padding:14px 12px}.race-row{grid-template-columns:auto 1fr auto;gap:6px 10px;padding:8px 10px}.race-lines{grid-column:1/-1;grid-row:2}.race-row.waiting .race-lines{display:none}.race-line{grid-template-columns:minmax(0,1fr) 78px}.race-marks{align-items:center;justify-content:flex-end}.race-marks small{flex-basis:auto}
+ .choose-levels{gap:8px}.paper-page .choose-level{padding:12px 4px;border-radius:14px;align-content:start}.choose-level strong{font-size:15px}.choose-level span:not(.level-bars){font-size:12px}.choose-level .level-bars i{width:7px}.choose-task p{font-size:18px}
+ .race-foot .button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.dial .hand,.race-track i{transition:none}}

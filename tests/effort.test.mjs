@@ -24,6 +24,22 @@ test('every text of the chapter 18 page has an English translation, and its scri
   assert.deepEqual(loose, []);
 });
 
+test('the scenes read their figures from the measurements', async () => {
+  const app = await read('effort/src/app.js');
+  // A sheet is 250 tokens, so the longest explanation just fills the 20 × 5 desk.
+  assert.match(app, /const SHEET = 250;/); assert.match(app, /columns: 20, rows: 5/);
+  const middle = (effort, key) => RUNS.filter(r => r.task === 'explicar' && r.effort === effort).map(r => r[key]).sort((a, b) => a - b)[1];
+  assert.deepEqual(LEVELS.map(effort => Math.round(middle(effort, 'output') / 250)), [6, 7, 8, 17, 100]);
+  // «15 veces más tiempo y 11 veces más dinero»; «unas once veces más barato».
+  assert.equal(Math.round(middle('max', 'seconds') / middle('low', 'seconds')), 15);
+  assert.equal(Math.round(middle('max', 'usd') / middle('low', 'usd')), 11);
+  // «Todas las tablas salieron bien»: 61 rows, no duplicate and the credit note negative.
+  assert.ok(RUNS.filter(r => r.task === 'tabla').every(r => r.rows === 61 && r.duplicate && r.creditNote));
+  // The bill on the page is the measured file's: 58.480 − 56.530 = 1.950 kWh, but it charges 2.950.
+  const bill = await read('effort/measure/facturas/factura_luz_2026_02.txt');
+  for (const figure of ['56.530', '58.480', '2.950']) { assert.ok(bill.includes(figure), figure); assert.ok(app.includes(figure), figure); }
+});
+
 test('the measurements cover every task at every level, with the planned repetitions', () => {
   const reps = { explicar: 3, tabla: 2, informe: 1 };
   for (const [task, n] of Object.entries(reps)) for (const effort of LEVELS) assert.equal(RUNS.filter(r => r.task === task && r.effort === effort).length, n, `${task} ${effort}`);

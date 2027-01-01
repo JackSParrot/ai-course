@@ -1,1 +1,74 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Neural Labs · Autoencoder</title><link rel="stylesheet" href="./styles.css"></head><body data-image-task="autoencoder"><header><a href="../">neural / <b>labs</b></a><span>CAPÍTULO 03 · AUTOENCODER</span></header><main id="image-lab"></main><script type="module" src="./src/app.js"></script></body></html>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17372e"><title>Autoencoder — Un dibujo en pocos números</title><link rel="icon" href="../digits/favicon.svg"><link rel="stylesheet" href="../tokens/paper.css"><link rel="stylesheet" href="./styles.css"></head><body class="paper-page" data-image-task="autoencoder">
+<main>
+<section id="resumen" class="scene" aria-labelledby="main-title"><h1 id="main-title">Un dibujo entero, en pocos números.</h1>
+<p class="scene-lead">Como describir un dibujo por teléfono: media red lo resume y la otra media lo dibuja con ese resumen. Eso es un autoencoder.</p>
+<div class="scene-controls" data-i18n-ignore><button type="button" id="main-next" class="button primary"></button><button type="button" id="main-pause" class="button outline" hidden></button><button type="button" id="main-more" class="button outline" hidden></button><button type="button" id="main-reset" class="button outline"></button><div class="rounds"><p id="main-rounds"></p><progress id="main-progress" max="30" value="0"></progress></div></div>
+<div class="paper-desk flow">
+<figure class="photo flow-in"><canvas id="main-input" width="512" height="512" role="img" aria-label="Dibujo original"></canvas><figcaption>El dibujo<small>4.096 puntos</small></figcaption></figure>
+<div class="flow-robot coder"><div id="coder"></div><strong>Resume</strong><small>codificador</small></div>
+<figure id="code-photo" class="photo flow-code"><div class="code-maps"><canvas id="code-0" width="256" height="256" aria-hidden="true"></canvas><canvas id="code-1" width="256" height="256" aria-hidden="true"></canvas><canvas id="code-2" width="256" height="256" aria-hidden="true"></canvas><canvas id="code-3" width="256" height="256" aria-hidden="true"></canvas></div><figcaption>El resumen<small>1.024 números</small></figcaption></figure>
+<div class="flow-robot decoder"><div id="decoder"></div><strong>Reconstruye</strong><small>decodificador</small></div>
+<figure id="output-photo" class="photo flow-out"><canvas id="main-output" width="512" height="512" role="img" aria-label="Dibujo reconstruido"></canvas><figcaption>La copia<small>4.096 puntos</small></figcaption></figure>
+</div>
+<p id="main-status" class="scene-status" data-i18n-ignore></p><p id="main-live" class="paper-live" aria-live="polite" data-i18n-ignore></p>
+<div id="progress-strip" class="progress-strip" data-i18n-ignore hidden></div>
+</section>
+
+<section id="tu-dibujo" class="scene" aria-labelledby="draw-title"><h2 id="draw-title">Pruébala con un dibujo tuyo.</h2>
+<p class="scene-lead">La red practicó con trazos, círculos, cuadrados y cruces. Dibuja otra cosa y mira qué sobrevive al resumen.</p>
+<div class="practice-gate" data-i18n-ignore></div>
+<div class="draw-bar"><div id="draw-samples" class="paper-choices" role="group" aria-label="Elige un dibujo" data-i18n-ignore></div><div id="draw-tools" class="paper-choices" role="group" aria-label="Elige el lápiz" data-i18n-ignore></div></div>
+<div class="paper-desk blue photo-row three">
+<figure class="photo"><canvas id="draw-input" class="drawable" width="512" height="512" role="img" aria-label="Zona de dibujo"></canvas><figcaption>Dibuja aquí</figcaption></figure>
+<figure class="photo"><canvas id="draw-output" width="512" height="512" role="img" aria-label="Dibujo reconstruido"></canvas><figcaption>La copia</figcaption></figure>
+<figure class="photo"><canvas id="draw-error" width="512" height="512" role="img" aria-label="Diferencias entre el dibujo y la copia"></canvas><figcaption>Lo que ha cambiado</figcaption></figure>
+</div>
+<p id="draw-status" class="scene-status" data-i18n-ignore></p><p id="draw-live" class="paper-live" aria-live="polite" data-i18n-ignore></p>
+</section>
+
+<section id="menos" class="scene" aria-labelledby="less-title"><h2 id="less-title">Cuantos menos números, más se pierde.</h2>
+<p class="scene-lead">El resumen son cuatro hojas de 256 números. Quita hojas y pide otra copia con lo que quede.</p>
+<div class="practice-gate" data-i18n-ignore></div>
+<div class="scene-controls" data-i18n-ignore><button type="button" id="less-next" class="button primary"></button></div>
+<div id="less-desk" class="paper-desk violet photo-row five" data-i18n-ignore></div>
+<p id="less-status" class="scene-status" data-i18n-ignore></p><p id="less-live" class="paper-live" aria-live="polite" data-i18n-ignore></p>
+<p class="scene-fine">La red practicó con las cuatro hojas. Otra que practicara desde el principio con menos números se organizaría de otra forma.</p>
+</section>
+
+<section class="scene" aria-labelledby="summary-title"><h2 id="summary-title">Tres ideas para llevar.</h2>
+<div class="idea-notes"><div class="paper-note"><strong>Una red puede resumir.</strong><p>Convierte un dibujo en menos números y lo reconstruye a partir de ellos.</p></div><div class="paper-note"><strong>Nadie le escribió las reglas.</strong><p>Practicó comparando cada copia con su propio original.</p></div><div class="paper-note"><strong>Resumir así tiene un precio.</strong><p>La copia se parece, pero no es idéntica. Lo que no pasa por el resumen se pierde.</p></div></div></section>
+
+<section id="saber-mas" class="scene" aria-labelledby="more-title"><h2 id="more-title">Para saber más</h2>
+<details class="paper-more"><summary>Cómo mira la red: filtros pequeños</summary><div><p>En vez de mirar el dibujo entero, una red convolucional recorre trocitos de 3 × 3 puntos.</p><div class="lesson-grid">
+<article><h3>1. Mira un trocito</h3><div id="filter-picture" class="convolution-picture" aria-hidden="true"></div><p>El filtro tiene un peso para cada punto: multiplica cada valor por su peso y suma.</p></article>
+<article><h3>2. Repite el mismo filtro</h3><div id="filter-kernel" class="convolution-kernel" aria-hidden="true"></div><p>Recorre el dibujo sin cambiar sus pesos. Así encuentra el mismo patrón en cualquier sitio.</p></article>
+<article><h3>3. Crea un mapa</h3><div id="filter-response" class="convolution-response" aria-hidden="true"></div><p>Los números más altos señalan dónde está el patrón: aquí, un borde vertical.</p></article></div>
+<p class="scene-fine">Ilustración: este filtro está elegido a mano. En la red del taller, los pesos se ajustan al practicar.</p></div></details>
+<details class="paper-more"><summary>Cómo es esta red</summary><div><p class="route" data-i18n-ignore>64×64 → 32×32×4 → <strong>16×16×4 = 1024</strong> → 32×32×4 → 64×64</p><ul>
+<li><strong>La primera mitad encoge.</strong> Sus filtros avanzan de dos en dos y dejan cuatro mapas de 16 × 16: 1.024 valores frente a 4.096 puntos.</li>
+<li><strong>La segunda mitad amplía.</strong> Repite valores en bloques de 2 × 2 y aplica más filtros hasta volver a 64 × 64.</li>
+<li><strong>El resumen no es una foto pequeña.</strong> Son abreviaturas que las dos mitades han aprendido juntas. Si le das a la segunda una miniatura del dibujo, no la entiende.</li>
+<li><strong>Pesos y resumen son cosas distintas.</strong> La red tiene 373 parámetros, que quedan fijos al terminar de practicar. Los 1.024 números cambian con cada dibujo.</li>
+<li><strong>No hacen falta etiquetas.</strong> El propio dibujo es la respuesta correcta.</li></ul></div></details>
+<details class="paper-more" id="latent-fold"><summary>Cambia un solo número del resumen</summary><div><p>Verde es positivo y naranja, negativo. Toca una celda, cambia su valor y la segunda mitad dibujará con el resumen retocado. Se usa el último dibujo que hayas tocado.</p>
+<div class="latent-editor"><div class="latent-maps"><canvas id="latent-0" width="256" height="256" role="img" aria-label="Mapa 0"></canvas><canvas id="latent-1" width="256" height="256" role="img" aria-label="Mapa 1"></canvas><canvas id="latent-2" width="256" height="256" role="img" aria-label="Mapa 2"></canvas><canvas id="latent-3" width="256" height="256" role="img" aria-label="Mapa 3"></canvas></div><span class="flow-arrow" aria-hidden="true">→</span><figure class="photo"><canvas id="latent-output" width="512" height="512" role="img" aria-label="Dibujo reconstruido"></canvas><figcaption>La copia</figcaption></figure></div>
+<div class="toolbar"><label>Mapa <input id="latent-channel" type="number" min="0" max="3" value="0"></label><label>Celda <input id="latent-cell" type="number" min="0" max="255" value="0"></label><label>Valor <input id="latent-value" type="range" min="-1" max="1" step="0.01" value="0"></label><output class="metric" id="latent-readout"></output><button type="button" id="latent-restore">Restaurar resumen</button></div><p id="latent-notice" data-i18n-ignore></p></div></details>
+<details class="paper-more" id="training-fold"><summary>La práctica, paso a paso</summary><div><p>Una vuelta son los 128 dibujos de práctica. Tras cada grupo de 8, la red ajusta un poco sus pesos. La gráfica mide el error en otros 24 dibujos que no usa para practicar: cuanto más bajo, mejor.</p>
+<div class="toolbar"><button type="button" id="step">Dar una vuelta</button><button type="button" id="save-network">Guardar esta red</button><label>Dibujo de prueba <input id="example-index" type="number" min="1" max="24" value="2"></label></div>
+<p id="training-status" data-i18n-ignore></p><p id="save-status" role="status" data-i18n-ignore></p>
+<svg id="loss-chart" viewBox="0 0 640 200" role="img" data-i18n-ignore></svg><p id="chart-note" class="chart-legend" data-i18n-ignore></p></div></details>
+<details class="paper-more" id="viewer-fold"><summary>Todas las capas y todas las neuronas</summary><div id="viewer-host"></div></details>
+<details class="paper-more"><summary>Datos y límites del experimento</summary><div><ul>
+<li>Los dibujos se generan en este navegador: 128 para practicar, 24 para medir y 24 de prueba. Ninguno se repite.</li>
+<li>Son 1.024 valores frente a 4.096, pero el archivo no ocuparía automáticamente cuatro veces menos: importa cómo se guarda cada valor, y hace falta tener también la red.</li>
+<li>Hay formas de comprimir sin perder nada. Esta no lo garantiza.</li>
+<li>El error es la media de las diferencias al cuadrado entre puntos (MSE). En la escena de las hojas se muestra multiplicado por 10.000.</li>
+<li>Los filtros son de 3 × 3 con relleno de ceros. Las capas ocultas usan tanh y la salida, sigmoid.</li>
+<li>Guardar conserva los pesos en este navegador. Al recuperarlos se reinicia el estado del optimizador (Adam).</li></ul></div></details></section>
+
+<section class="scene" aria-labelledby="bridge-title"><h2 id="bridge-title">¿Y si solo tienes la imagen pequeña?</h2><p class="scene-lead">Ahora la red partirá de pocos puntos y tendrá que proponer los que faltan.</p><a href="../superresolution/" class="button primary">Ir al capítulo 04 · Superresolución →</a></section>
+</main>
+<footer><span>neural / labs · autoencoder</span><span>La red practica de verdad en tu navegador, sin enviar nada.</span></footer>
+<script type="module" src="./src/app.js"></script>
+</body></html>
